@@ -1,0 +1,14 @@
+[package]
+name = "edged-esnd"
+version = "0.1.0"
+entrypoint = "Template/edged-esnd.typ"
+authors = ["Bruce"]
+license = "MIT"
+description = "Edge Studio Narrative Dice RPG systems."
+exclude = ["/Fonts*/", "/Examples*/"]
+keywords = ["RPG", "Role Playing Game", "Narrative Dice" , "Star Wars", "Genesys", "Edge", "Studio", "Fantasy", "Flight", "Games", "Empire", "Age", "Rebellion", "Force", "Destiny", "Realms", "Terrinoth", "Twilight", "Imperium", "Embers", "War", "Throne", "Android", "Shadow", "Beanstalk", "Keyforce", "Secrets", "Crucible"]
+categories = ["components", "layout", "visualization"]
+
+[template]
+path = "Template"
+entrypoint = "edged-esnd.typ"
