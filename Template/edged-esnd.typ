@@ -1,0 +1,800 @@
+#let system = state("edged", (:))
+
+// String to convert to special symbols:
+//    Advantage: a
+//    Despair: d
+//    Failure: f
+//    Threat: h
+//    Solid Square: j
+//    Solid Diamond: k
+//    Solid Hexagon: l
+//    Success: s
+//    Triumph: t
+//    Combat Rating: c
+//    General Rating: g
+//    Social Rating: p
+//    Dark Side: z
+//    Force Point (Dark): z
+//    Force Point (Any): Y
+//    Force Point (Light): Z
+#let symbol(body) = context {
+  let str_body = if type(body) == str {body} else {body.text}
+  let font = system.get().visual.symbol-font
+  if (system.get().dice == "Star Wars"){
+    str_body = str_body.replace("t", "x")
+    str_body = str_body.replace("h", "t")
+    str_body = str_body.replace("d", "y")
+  }
+  for character in str_body.split("") {
+    if character in ("z", "Y", "Z") {
+      font = "EotE Symbol"
+    }
+    if character in ("c", "g", "p") {
+      font = "GenesysGlyphsAndDice"
+    }
+    text(font: font,
+    )[#character]
+  }
+}
+
+#let bk-outline(space_size, body) = {
+  let inner_scale = if system.get().dice == "Star Wars" {70%} else {100%}
+  let outer_scale = if system.get().dice == "Star Wars" {85%} else {125%}
+  box(
+    width: space_size,
+    height: 7pt,
+    place(
+          bottom + center,
+        text(
+          fill:black,
+          scale(
+          x: outer_scale, y: outer_scale,
+          body
+        ))
+        )+
+      place(
+      bottom + center,
+      scale(
+        x: inner_scale, y: inner_scale,
+          body
+        )
+    )
+  )
+}
+
+#let draw-dice(space_size, color, body) = context {
+  text(font: system.get().visual.symbol-font,
+      fill: color,
+    )[#bk-outline(space_size, body)]
+}
+
+#let w-dice = context {
+  if system.get().dice == "Star Wars"{
+    draw-dice(10pt, white)[c]
+  }
+  else {
+    draw-dice(10pt, white)[l]
+  }
+}
+#let c-dice = context {
+  if system.get().dice == "Star Wars"{
+    draw-dice(10pt, rgb("#751317"))[c]
+  }
+  else {
+    draw-dice(10pt, rgb("#751317"))[l]
+  }
+}
+#let p-dice = context {
+  if system.get().dice == "Star Wars"{
+    draw-dice(10pt, rgb("#FEF035"))[c]
+  }
+  else {
+    draw-dice(10pt, rgb("#FEF035"))[l]
+  }
+}
+
+#let d-dice = context {
+  if system.get().dice == "Star Wars"{
+    draw-dice(8pt, rgb("#52287E"))[d]
+  }
+  else {
+    draw-dice(7pt, rgb("#52287E"))[k]
+  }
+}
+
+#let a-dice = context {
+  if system.get().dice == "Star Wars"{
+    draw-dice(8pt, rgb("#46AC4E"))[d]
+  }
+  else {
+    draw-dice(8pt, rgb("#46AC4E"))[k]
+  }
+}
+
+#let s-dice = context {
+  if system.get().dice == "Star Wars"{
+    draw-dice(9pt, black)[b]
+  }
+  else {
+    draw-dice(9pt, black)[j]
+  }
+}
+
+#let b-dice = context {
+  if system.get().dice == "Star Wars"{
+    draw-dice(9pt, rgb("#76CDDB"))[b]
+  }
+  else {
+    draw-dice(9pt, rgb("#76CDDB"))[j]
+  }
+}
+
+// String to convert to dice symbols
+//    Challenge (red) c, r
+//    Difficulty (purple) d, p
+//    Setback (black) s
+//    Proficiency (yellow) y
+//    Ability (green) g, a
+//    Boost (blue) b
+//    Force (white) w, f
+#let dice(body) = {
+  for character in body.split("") {
+    if character == "c" or character == "r" {
+      c-dice
+    }
+    if character == "d" or character == "p" {
+      d-dice
+    }
+    if character == "s" {
+      s-dice
+    }
+    if character == "y" {
+      p-dice
+    }
+    if character == "a" or character == "g" {
+      a-dice
+    }
+    if character == "b" {
+      b-dice
+    }
+    if character == "w" or character == "f" {
+      w-dice
+    }
+  }
+}
+
+#let skill-dice(num_a, num_b) = {
+  let min_num = calc.min(num_a, num_b)
+  let max_num = calc.max(num_a, num_b)
+  for i in range(0, min_num) {
+    p-dice
+  }
+  for i in range(min_num, max_num) {
+    a-dice
+  }
+}
+
+// Fillable line for a number
+// If max is provided a number is included to the right
+#let statline(current: "", max: "", name: "") = context {
+  if max == "" {
+    block({
+      image(system.get().visual.images.statline)
+      place(left + horizon, dx: 16pt, dy: -20%, text(size: 17pt, strong(current)))
+      place(left + horizon, dx: 20pt, dy: 27%, text(white, size: 11pt, strong(name)))
+    })
+  }
+  else {
+    block({
+      image(system.get().visual.images.statline-max)
+      place(left + horizon, dx: 16pt, dy: -20%, text(size: 17pt, strong(current)))
+      if system.get().visual.name == "Genesys-Green" {
+        place(center + horizon, dx: 41.5%, dy: -20%, text(white, size: 17pt, strong(max)))
+      }
+      else {
+        place(center + horizon, dx: 41.5%, dy: -20%, text(size: 17pt, strong(max)))
+      }
+      place(left + horizon, dx: 20pt, dy: 27%, text(white, size: 11pt, strong(name)))
+    })
+  }
+}
+
+// Block with soak, defences and fillable number
+// Default name for stat is EXPERIENCE
+#let defence(soak: "0", melee: "0", ranged: "0", statline: "", statline_name: "EXPERIENCE") = context {
+  block({
+    image(system.get().visual.images.defence)
+    place(center + horizon, dx: -41.5%, dy: -10%, text(size: 17pt, strong(soak)))
+    place(center + horizon, dx: -25%, dy: -10%, text(size: 17pt, strong(melee)))
+    place(center + horizon, dx: -8.6%, dy: -10%, text(size: 17pt, strong(ranged)))
+    place(center + horizon, dx: 9%, dy: -10%, text(size: 17pt, strong(statline)))
+    place(center + horizon, dx: -41.5%, dy: 30%, text(white, size: 7pt, strong("SOAK")))
+    place(center + horizon, dx: -16.8%, dy: -41%, text(white, size: 7pt, strong("DEFENCE")))
+    place(center + horizon, dx: -25%, dy: 30%, text(white, size: 7pt, strong("MELEE")))
+    place(center + horizon, dx: -8.6%, dy: 30%, text(white, size: 7pt, strong("RANGED")))
+    place(left + horizon, dx: 57%, dy: 30%, text(white, size: 7pt, strong(statline_name)))
+})
+}
+
+// Block with soak, defences and fillable number
+// Default name for stat is EXPERIENCE
+#let sw-defence(soak: "0", melee: "0", ranged: "0", wounds: "0", wounds-threshold: "0", strain: "0", strain-threshold: "0") = context {
+  block({
+    image("img/Star Wars/pc-stats.png")
+    place(center + horizon, dx: -37.6%, dy: -25.5%, text(size: 17pt, strong(soak)))
+    place(center + horizon, dx: -33.5%, dy: 25%, text(size: 17pt, strong(melee)))
+    place(center + horizon, dx: -41.7%, dy: 25%, text(size: 17pt, strong(ranged)))
+    place(center + horizon, dx: -17%, dy:-25.5%, text(size: 17pt, strong(wounds-threshold)))
+    place(left + horizon, dx: 38.5%, dy: -25.5%, text(size: 17pt, strong(wounds)))
+    place(center + horizon, dx: -17%, dy:25%, text(size: 17pt, strong(strain-threshold)))
+    place(left + horizon, dx: 38.5%, dy: 25%, text(size: 17pt, strong(strain)))
+})
+}
+
+#let genesys_skills() = {(
+  "Brawl": (attribute: "Brawn", category: "COMBAT"),
+  "Gunnery": (attribute: "Agility", category: "COMBAT", setting: ("Steampunk", "Weird War", "Modern Day", "Science Fiction", "Space Opera")),
+  "Melee": (attribute: "Brawn", category: "COMBAT", setting: ("Steampunk", "Weird War", "Modern Day", "Science Fiction", "Space Opera")),
+  "Melee (Heavy)": (attribute: "Brawn", category: "COMBAT", setting: ("Fantasy")),
+  "Melee (Light)": (attribute: "Brawn", category: "COMBAT", setting: ("Fantasy")),
+  "Ranged": (attribute: "Agility", category: "COMBAT", setting: ("Fantasy")),
+  "Ranged (Heavy)": (attribute: "Agility", category: "COMBAT", setting: ("Steampunk", "Weird War", "Modern Day", "Science Fiction", "Space Opera")),
+  "Ranged (Light)": (attribute: "Agility",  category: "COMBAT", setting: ("Steampunk", "Weird War", "Modern Day", "Science Fiction", "Space Opera")),
+
+  "Arcana": (attribute: "Intellect", category: "MAGIC", setting: ("Fantasy")),
+  "Divine": (attribute: "Willpower", category: "MAGIC", setting: ("Fantasy")),
+  "Primal": (attribute: "Cunning", category: "MAGIC", setting: ("Fantasy")),
+
+  "Charm": (attribute: "Presence", category: "SOCIAL"),
+  "Coercion": (attribute: "Willpower", category: "SOCIAL"),
+  "Deception": (attribute: "Cunning", category: "SOCIAL"),
+  "Leadership": (attribute: "Presence", category: "SOCIAL"),
+  "Negotiation": (attribute: "Presence", category: "SOCIAL"),
+
+  "Alchemy": (attribute: "Intellect", category: "GENERAL", setting: ("Fantasy", "Steampunk", "Weird War")),
+  "Astrocartography": (attribute: "Intellect", category: "GENERAL", setting: ("Space Opera")),
+  "Athletics": (attribute: "Brawn", category: "GENERAL"),
+  "Computers": (attribute: "Intellect", category: "GENERAL", setting: ("Modern Day", "Science Fiction", "Space Opera")),
+  "Cool": (attribute: "Presence", category: "GENERAL"),
+  "Coordination": (attribute: "Agility", category: "GENERAL"),
+  "Discipline": (attribute: "Willpower", category: "GENERAL"),
+  "Driving": (attribute: "Agility", category: "GENERAL", setting: ("Steampunk", "Weird War", "Modern Day", "Science Fiction", "Space Opera")),
+  "Mechanics": (attribute: "Intellect", category: "GENERAL"),
+  "Medicine": (attribute: "Intellect", category: "GENERAL"),
+  "Operating": (attribute: "Intellect", category: "GENERAL"),
+  "Perception": (attribute: "Cunning", category: "GENERAL"),
+  "Piloting": (attribute: "Agility", category: "GENERAL", setting: ("Weird War", "Modern Day", "Science Fiction", "Space Opera")),
+  "Resilience": (attribute: "Brawn", category: "GENERAL"),
+  "Riding": (attribute: "Agility", category: "GENERAL", setting: ("Fantasy", "Steampunk")),
+  "Skulduggery": (attribute: "Cunning", category: "GENERAL"),
+  "Stealth": (attribute: "Agility", category: "GENERAL"),
+  "Streetwise": (attribute: "Cunning", category: "GENERAL"),
+  "Survival": (attribute: "Cunning", category: "GENERAL"),
+  "Vigilance": (attribute: "Willpower", category: "GENERAL"),
+
+  "Knowledge": (attribute: "Intellect", category: "KNOWLEDGE"),
+)}
+
+#let trimmed_skills(setting) = {
+  let skills = genesys_skills()
+
+  let base-setting = setting
+  if setting == "Star Wars" {
+    base-setting = "Space Opera"
+  }
+  for (skill-name, skill-details) in genesys_skills() {
+    if "setting" in skill-details {
+      if not base-setting in skill-details.at("setting"){
+        skills.remove(skill-name)
+      }
+    }
+  }
+
+  if setting == "Star Wars" {
+    base-setting = "Science Fiction"
+    skills.insert("Lightsaber", (attribute: "Brawn", category: "COMBAT"))
+    
+    skills.remove("Driving")
+    skills.remove("Operating")
+    skills.remove("Astrocartography")
+    skills.insert("Astrogation", (attribute: "Intellect", category: "GENERAL"))
+    skills.remove("Piloting")
+    skills.insert("Piloting (Planetary)", (attribute: "Agility", category: "GENERAL"))
+    skills.insert("Piloting (Space)", (attribute: "Agility", category: "GENERAL"))
+
+    skills.remove("Knowledge")
+    skills.insert("Core Worlds", (attribute: "Intellect", category: "KNOWLEDGE"))
+    skills.insert("Education", (attribute: "Intellect", category: "KNOWLEDGE"))
+    skills.insert("Lore", (attribute: "Intellect", category: "KNOWLEDGE"))
+    skills.insert("Outer Rim", (attribute: "Intellect", category: "KNOWLEDGE"))
+    skills.insert("Underworld", (attribute: "Intellect", category: "KNOWLEDGE"))
+    skills.insert("Warfare", (attribute: "Intellect", category: "KNOWLEDGE"))
+    skills.insert("Xenology", (attribute: "Intellect", category: "KNOWLEDGE"))
+  }
+  
+  return skills
+}
+
+#let create-visual(theme) = {
+  if theme == "Star Wars" {
+    (
+      name: "Star Wars",
+      images: (
+        statline-max: "img/Genesys/statline-max.png",
+        statline: "img/Genesys/statline.png",
+        attributes: "img/Star Wars/attributes.png",
+        defence: "img/Genesys/defence.png",
+        background: "img/Star Wars/eotepage.jpg",
+      ),
+      colors: (
+        strong: rgb("#354456"),
+        mid:  rgb("#51634b"),
+        weak: rgb("dadbd6"),
+        alternate: rgb("dadbd6").transparentize(65%),
+        text-box: rgb("#2D4864"),
+      ),
+      symbol-font: "EotE Symbol",
+      text-font: "Exo 2",
+    )
+  }
+  if theme == "Genesys" {
+    (
+      name: "Genesys",
+      images: (
+        statline-max: "img/Genesys/statline-max.png",
+        statline: "img/Genesys/statline.png",
+        attributes: "img/Genesys/attributes.png",
+        defence: "img/Genesys/defence.png",
+        background: "img/Genesys/background.png",
+      ),
+      colors: (
+        strong: rgb("#F69337"),
+        mid:  rgb("#2D4864"),
+        weak: rgb("E0F4FC"),
+        alternate: rgb("E0F4FC").transparentize(65%),
+        text-box: rgb("#2D4864"),
+      ),
+      symbol-font: "GenesysGlyphsAndDice",
+      text-font: "STIX Two Text",
+    )
+  }
+  if theme == "Genesys-Green" {
+    (
+      name: "Genesys-Green",
+      images: (
+        statline-max: "img/Genesys-Green/statline-max.png",
+        statline: "img/Genesys/statline.png",
+        attributes: "img/Genesys-Green/attributes.png",
+        defence: "img/Genesys/defence.png",
+        background: "img/Genesys-Green/background.webp",
+      ),
+      colors: (
+        strong: rgb("#608060"),
+        mid: rgb("#004000"),
+        weak: rgb("D0E0D0").transparentize(65%),
+        alternate: rgb("E0F4FC").transparentize(65%),
+        text-box: rgb("#608060"),
+      ),
+      symbol-font: "GenesysGlyphsAndDice",
+      text-font: "STIX Two Text",
+   )
+  }
+}
+
+// Creat system data
+// type: Base skills/dice/format parameter options (defualt Star Wars):
+//    "Star Wars"
+//    "Steampunk"
+//    "Weird War"
+//    "Modern Day"
+//    "Fantasy"
+//    "Science Fiction"
+//    "Space Opera"
+// dice: "Star Wars" or "Genesys", default based on system type
+// visual: "Star Wars", "Genesys" or "Genesys-Green", default based on system type
+#let create-system(type: "Star Wars", dice: "", visual: "") = {
+  let data = (:)
+  
+  data.insert("skills", trimmed_skills(type))
+  
+  if dice == "" {
+    if type == "Star Wars"{
+      data.insert("dice", type)
+    }
+    else{
+      data.insert("dice", "Genesys")
+    }
+  }
+  else {
+    data.insert("dice", "Genesys")
+  }
+  
+  if visual == "" {
+    if type == "Star Wars" {
+      data.insert("visual", create-visual("Star Wars"))
+    }
+    else{
+      data.insert("visual", create-visual("Genesys"))
+    }
+  }
+  else {
+    data.insert("visual", create-visual(visual))
+  }
+
+  data.insert("pc", (:))
+  
+  system.update(x => data)
+  show table.cell: it => {
+    if it.y == 0 {
+      table.cell(
+        fill: green.lighten(60%),
+      )[A]
+    } else {
+      it
+    }
+  }
+
+  //      if y == 0 { data.visual.colors.strong }
+  system.update(x => data)
+}
+
+// Add data for player character Accepts attributes as parameters, default 2
+// create-system must be called first
+// unique id must be specified for the pc
+#let add-pc(id,
+  Brawn: 2,
+  Agility: 2,
+  Intellect: 2,
+  Cunning: 2,
+  Willpower: 2,
+  Presence: 2) = {
+  system.update(data =>  {
+    let pc = (
+      attr: (
+        "Brawn": Brawn,
+        "Agility": Agility,
+        "Intellect": Intellect,
+        "Cunning": Cunning,
+        "Willpower": Willpower,
+        "Presence": Presence,
+      ),
+      skills: data.at("skills")
+    )
+    data.at("pc").insert(id, pc)
+    data
+  })
+}
+
+// Set a skill to a rank
+// pc-id: string identifying PC
+// skills: Dictionary of skill name as rank as integer
+#let set-skill(pc-id, skills) = {
+  system.update(data => {
+    if pc-id != "" {
+      for (skill-name, rank) in skills {
+        if skill-name in data.at("pc").at(pc-id).at("skills") {
+          data.at("pc").at(pc-id).at("skills").at(skill-name).insert("rank", rank)
+        }
+      }
+    }
+    else {
+      for (skill-name, rank) in skills {
+        if skill-name in data.at("skills") {
+          data.at("skills").at(skill-name).insert("rank", rank)
+        }
+      }
+    }
+    data
+  })
+}
+
+// Skill to remove
+// skill: name of skill
+// id: if specified only remove from this PC
+#let remove-skill(skill, id: "") = {
+  system.update(data => {
+    if id == "" {
+      if skill in data.at("skills") {
+        data.at("skills").remove(skill)
+      }
+    }
+    else {
+      if skill in data.at("pc").at(pc-id).at("skills") {
+        data.at("pc").at(pc-id).at("skills").remove(skill)
+      }
+    }
+    data
+  })
+}
+
+// Skill to add
+// category: category for skill table
+// skill: name of skill
+// attribute: "Brawn", "Agility", "Intellect", "Cunning", "Willpower" or "Presence"
+// id: if specified only add to this PC
+#let add-skill(category, skill, attribute, id: "") = {
+  system.update(data => {
+    if id == "" {
+      data.at("skills").insert(skill, (category: category, attribute: attribute))
+    }
+    else {
+      data.at("pc").at(id).at("skills").insert(skill, (category: category, attribute: attribute))
+    }
+    data
+  })
+}
+
+// Weapon to add
+// id: id of PC to add weapon
+// name: name of weapon
+// skill: skill name for dice, ommit for custom
+// range: range to display
+// damage: string of damage to display, default "+0"
+// crit: int of crit rating
+// abilities: array of content
+// extra-dice: string of dice symbols to add to dice pool
+#let add-weapon(pc-id, name: "", skill: "", range_in: "Engaged", damage: "+0", crit: 0, abilities: (), extra-dice: "") = {
+  system.update(data => {
+    let pc = data.at("pc").at(pc-id)
+    let full_abilities = abilities
+    if crit > 0 {
+      let crit_string = ""
+      for i in range(crit) {
+        crit_string = crit_string + symbol("a")
+      }
+      full_abilities.insert(0, crit_string + ": Critical Injury")
+    }
+    let weapon = (
+      name: name,
+      skill: skill,
+      range: range_in,
+      damage: damage,
+      abilities: full_abilities,
+      extra-dice: extra-dice
+    )
+    if not "weapons" in pc {
+      data.at("pc").at(pc-id).insert("weapons", ())
+    }
+    data.at("pc").at(pc-id).at("weapons").push(weapon)
+  data
+  })
+}
+
+// Draw attribute block of PC
+#let attributes(pc-id) = context {
+  let pc = system.at(here()).at("pc").at(pc-id)
+  block({
+    let image-path = system.get().visual.images.attributes
+    image(image-path)
+    if image-path == "img/Star Wars/attributes.png" {
+      place(center + horizon, dx: -39.3%, dy: -0%, text(size: 20pt, strong(str(pc.at("attr").at("Brawn")))))
+      place(center + horizon, dx: -23.5%, dy: -0%, text(size: 20pt, strong(str(pc.at("attr").at("Agility")))))
+      place(center + horizon, dx: -7.8%, dy: -0%, text(size: 20pt, strong(str(pc.at("attr").at("Intellect")))))
+      place(center + horizon, dx: 7.8%, dy: -0%, text(size: 20pt, strong(str(pc.at("attr").at("Cunning")))))
+      place(center + horizon, dx: 23.5%, dy: -0%, text(size: 20pt, strong(str(pc.at("attr").at("Willpower")))))
+      place(center + horizon, dx: 39.3%, dy: -0%, text(size: 20pt, strong(str(pc.at("attr").at("Presence")))))
+    }
+    else {
+      place(center + horizon, dx: -41.5%, dy: -20%, text(size: 20pt, strong(str(pc.at("attr").at("Brawn")))))
+      place(center + horizon, dx: -25%, dy: -20%, text(size: 20pt, strong(str(pc.at("attr").at("Agility")))))
+      place(center + horizon, dx: -8.5%, dy: -20%, text(size: 20pt, strong(str(pc.at("attr").at("Intellect")))))
+      place(center + horizon, dx: 8.5%, dy: -20%, text(size: 20pt, strong(str(pc.at("attr").at("Cunning")))))
+      place(center + horizon, dx: 25%, dy: -20%, text(size: 20pt, strong(str(pc.at("attr").at("Willpower")))))
+      place(center + horizon, dx: 41.5%, dy: -20%, text(size: 20pt, strong(str(pc.at("attr").at("Presence")))))
+    }
+  })
+}
+
+#set table(
+  stroke: 0.5pt,
+  inset: 4pt,
+  fill: (_, y) =>
+    //if y == 0 { rgb("#F69337") }
+    if y == 0 { system.get().visual.colors.strong }
+    else if calc.odd(y) { rgb("E0F4FC") }
+    else { rgb("E0F4FC").transparentize(65%) },
+)
+
+#let subheading(..headers) = table.header(
+    level: 2,
+    ..headers.pos().map(cell => {
+    if cell.func() == table.cell {
+      let fields = cell.fields()
+      if not "fill" in fields {
+        fields.insert("fill", rgb("#123456"))
+      }
+      table.cell(text(white, strong(fields.remove("body"))), ..fields)
+    }
+    else {
+      table.cell(fill: rgb("#123456"), text(white, strong(cell)))
+    }
+  }),
+)
+
+
+#let subheading-internal(..headers) = table.header(
+    level: 2,
+    ..headers.pos().map(cell => {
+    if cell.func() == table.cell {
+      let fields = cell.fields()
+      if not "fill" in fields {
+        fields.insert("fill", system.get().visual.colors.mid)
+      }
+      table.cell(text(white, strong(fields.remove("body"))), ..fields)
+    }
+    else {
+      table.cell(fill: system.get().visual.colors.mid, text(white, strong(cell)))
+    }
+  }),
+)
+
+#show table.cell: it => {
+  if it.y == 0 {
+    set text(white)
+    strong(it)
+  } else {
+    it
+  }
+}
+
+// Draw symbol reference table
+#let symbols-table() = table(
+  columns: (16pt, 3fr, 48pt, 3.2fr, 18pt, 3fr),
+  table.cell(colspan: 2)[DICE], table.cell(colspan: 2)[DIFFICULTY], table.cell(colspan: 2)[SYMBOLS],
+  table.cell(align: center)[#dice("y")], [Proficiency], table.cell(align: center)[-], [Simple], table.cell(align: center)[#symbol[t]], [Triumph],
+  table.cell(align: center)[#dice("a")], [Ability], table.cell(align: center)[#dice("d")], [Easy], table.cell(align: center)[#symbol[d]], [Despair],
+  table.cell(align: center)[#dice("b")], [Boost], table.cell(align: center)[#dice("dd")], [Average], table.cell(align: center)[#symbol[s]], [Success],
+  table.cell(align: center)[#dice("c")], [Challenge], table.cell(align: center)[#dice("ddd")], [Hard], table.cell(align: center)[#symbol[f]], [Failure],
+  table.cell(align: center)[#dice("d")], [Difficulty], table.cell(align: center)[#dice("dddd")], [Daunting], table.cell(align: center)[#symbol[a]], [Advantage],
+  table.cell(align: center)[#dice("s")], [Setback], table.cell(align: center)[#dice("ddddd")], [Formidable], table.cell(align: center)[#symbol[h]], [Threat],
+)
+
+#let skills_table(pc-id) = context {
+  let pc = system.get().at("pc").at(pc-id)
+  let attr = pc.at("attr")
+  let skills = pc.at("skills")
+
+  let categories = ()
+  for (skill-name, skill-detail) in skills {
+    if not skill-detail.at("category") in categories {
+      categories.push(skill-detail.at("category"))
+    }
+  }
+  
+  let cells = (table.header([SKILL], [ATTRIBUTE], [RANK], [DICE]),)
+  for category in categories {
+      cells.push(subheading-internal(table.cell(colspan: 4,category)))
+      for skill in skills.keys().sorted() {
+        if skills.at(skill).at("category") == category {
+          cells.push(skill)
+          cells.push(skills.at(skill).at("attribute"))
+          let rank = if "rank" in skills.at(skill) {
+            skills.at(skill).at("rank")
+          }
+          else {
+            0
+          }
+          cells.push(table.cell(align: center, str(rank)))
+          let attr_num = attr.at(skills.at(skill).at("attribute"))
+          cells.push(skill-dice(attr_num, rank))
+        }
+      }
+    }
+  
+  table(
+    columns: (1fr, 72pt, 39pt, 58pt),
+    ..cells,
+  )
+}
+
+#let weapons_table(pc-id) = context {
+  let pc = system.get().at("pc").at(pc-id)
+  if not "weapons" in pc { return }
+  let weapons = pc.at("weapons")
+  let attr = pc.at("attr")
+  let skills = pc.at("skills")
+  let cells = ([WEAPON], [DAMAGE], [RANGE], [DICE])
+  for weapon in weapons {
+      cells.push(table.cell(rowspan: weapon.at("abilities").len()+1, weapon.at("name")))
+      if weapon.at("damage").first() == "+"{
+        let add_dmg = int(weapon.at("damage").slice(1))
+        cells.push(weapon.at("damage")+" (" + str(attr.at("Brawn") + add_dmg) + ")")
+      }
+      else {
+        cells.push(weapon.at("damage"))
+      }
+      cells.push(weapon.at("range"))
+
+      if not weapon.at("skill") in skills {
+          cells.push(dice(weapon.at("extra-dice")))  
+      }
+      else {
+        let attr_num = attr.at(skills.at(weapon.at("skill")).at("attribute"))
+        let rank = if "rank" in skills.at(weapon.at("skill")) {
+          skills.at(weapon.at("skill")).at("rank")
+        }
+        else {
+          0
+        }
+        cells.push(skill-dice(attr_num, rank) + dice(weapon.at("extra-dice")))  
+      }
+      for item in weapon.at("abilities"){
+        cells.push(table.cell(colspan: 3, item))
+      }
+    }
+  
+  table(
+    columns: (1fr, 60pt, 48pt, 58pt),
+    ..cells,
+  )
+}
+
+#let text-box(content) = context {
+
+block(
+  // block will provide stroke with radius around the table
+  // we have to ensure the table doesn't fight it with its own stroke
+  fill: system.get().visual.colors.text-box,
+  radius: 30pt,
+  block(
+    inset: 3pt,
+    fill: gradient.conic(
+      (system.get().visual.colors.text-box, 0%),
+      (system.get().visual.colors.text-box, 25%),
+      (white.transparentize(100%), 25%),
+      (white.transparentize(100%), 50%),
+      (system.get().visual.colors.text-box, 50%),
+      (system.get().visual.colors.text-box, 100%),),
+        box(
+      width: 1fr,
+      //fill: system.get().visual.colors.text-box,
+      inset: 5pt,
+      stroke: (
+        top: 0.5pt + gradient.linear(white, white.transparentize(100%)),
+        left: 0.5pt + gradient.linear(white, white.transparentize(100%), angle: 90deg),
+      ),
+      text(white,content)
+    )
+  )
+)
+
+}
+
+#let edged(body) = context {
+  let bg = system.get().visual.images.background
+  set page(
+    paper: "a4",
+    columns: 2,
+    margin: (x: 0.8cm, y: 0.8cm),
+    background: image(bg, width: 100%, height: 100%),
+  )
+  set columns(gutter: 15pt)
+  set text(
+    size: 11pt,
+    font: system.get().visual.text-font,
+  )
+  let colors = system.get().visual.colors
+  set table(
+    stroke: 0.5pt,
+    inset: 4pt,
+    fill: (_, y) =>
+      if y == 0 { colors.strong }
+      else if calc.odd(y) { colors.weak }
+      else { colors.alternate },
+  )
+
+  show table.cell: it => {
+    if it.y == 0 {
+      set text(white)
+      strong(it)
+    } else {
+      it
+    }
+  }
+
+  show heading: set text(size: 20pt)
+  show heading: set align(center)
+
+  body
+  
+}
