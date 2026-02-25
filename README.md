@@ -34,10 +34,10 @@ There are many ways to use this template. Instructions are provided for typst.ap
 
 ## Todo
 
-* This readme
+* Validate install process
+* Add examples
 * font
-* sw defense
-* Examples
+* sw vehicle
 * Use method
 * General fonts
 * table subheading

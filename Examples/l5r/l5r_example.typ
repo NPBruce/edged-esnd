@@ -60,14 +60,12 @@
   box(height: 12pt),
 )
 
-
-
 #table(
   columns: 1fr,
   [TALENTS],
-  subheading([APPEAL TO HIGHER CAUSE]),
+  subheading(table.cell(fill: rgb("#004000"), [APPEAL TO HIGHER CAUSE])),
   [When arguing for a higher cause in a disagreement add #dice("bbb").],
-  subheading([INSPIRING RHETORIC]),
+  subheading(table.cell(fill: rgb("#004000"), [INSPIRING RHETORIC])),
   [Leadership (#dice("dd")): #symbol("s"): Ally within short range heals one strain. #symbol[a]: Additional strain.],
 )
 
