@@ -737,23 +737,29 @@ block(
   fill: system.get().visual.colors.text-box,
   radius: 30pt,
   block(
-    inset: 3pt,
-    fill: gradient.conic(
+    fill: gradient.linear(
       (system.get().visual.colors.text-box, 0%),
-      (system.get().visual.colors.text-box, 25%),
-      (white.transparentize(100%), 25%),
-      (white.transparentize(100%), 50%),
       (system.get().visual.colors.text-box, 50%),
-      (system.get().visual.colors.text-box, 100%),),
+      (white.transparentize(100%), 50%),
+      (white.transparentize(100%), 100%),),
+      block(
+        inset: 3pt,
+        fill: gradient.linear(
+        (system.get().visual.colors.text-box, 0%),
+        (system.get().visual.colors.text-box, 50%),
+        (white.transparentize(100%), 50%),
+        (white.transparentize(100%), 100%),
+        angle: 90deg),
         box(
-      width: 1fr,
-      //fill: system.get().visual.colors.text-box,
-      inset: 5pt,
-      stroke: (
-        top: 0.5pt + gradient.linear(white, white.transparentize(100%)),
-        left: 0.5pt + gradient.linear(white, white.transparentize(100%), angle: 90deg),
-      ),
-      text(white,content)
+          width: 1fr,
+          //fill: system.get().visual.colors.text-box,
+          inset: 5pt,
+          stroke: (
+            top: 0.5pt + gradient.linear(white, white.transparentize(100%)),
+            left: 0.5pt + gradient.linear(white, white.transparentize(100%), angle: 90deg),
+          ),
+          text(white,content)
+        )
     )
   )
 )
