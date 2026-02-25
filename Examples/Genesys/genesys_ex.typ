@@ -74,7 +74,7 @@
 // crit: int of crit rating
 // abilities: array of content
 // extra-dice: string of dice symbols to add to dice pool
-//#add-weapon("1", name: "Shooter 5000", skill: "Ranged", range_in: Long", damage: "5", crit: 3, abilities: ("Inaccurate 1"), extra-dice: "s")
+#add-weapon("1", name: "Baseball Bat", skill: "Melee", range_in: "Engaged", damage: "+2", crit: 4, abilities: ("Inaccurate 1",), extra-dice: "s")
 
 // Theme styled text box
 #text-box(heading("Klevin")+"Attractive artist from Collingwood with a talent for larceny!")
@@ -138,7 +138,7 @@
   columns: 1fr,
   [TALENTS],
   subheading([ARTISTIC APPRAISAL]),
-  [#dice("dd"): Do stuff with this talent, spend #symbol[aa] for other stuff like #dice("bb"). #symbol("z ZY  g c pZY"): Force ability],
+  [#dice("dd"): Do stuff with this talent, spend #symbol[aa] for other stuff like #dice("bb").],
 )
 
 #table(
@@ -161,12 +161,12 @@
   table.cell(colspan: 2,box(height: 12pt)),
 )
 
+// Create a table of weapons for a specific PC
+#weapons_table("1")
+
 // Create a reference table of dice and symbols
 #symbols-table()
 
 // skill-dice(int, int)
 // This function will return dice symbols for the skill check given attribute and skill rank numbers as paraters.
 
-
-// weapons_table(pc-id)
-// Create a table of weapons for a specific PC
