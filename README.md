@@ -7,10 +7,10 @@ This template can be used to create character sheets, adventure books and other 
 * Star Wars: Force and Destiny
 * Genesys
 
+## Features
+* 
+
 ## Examples
-```typst
-dfds
-```
 ![Genesys PC Example](/Examples/Genesys/PC.png)
 
 ## How to use
