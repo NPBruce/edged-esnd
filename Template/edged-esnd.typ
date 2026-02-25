@@ -332,6 +332,7 @@
         weak: rgb("dadbd6"),
         alternate: rgb("dadbd6").transparentize(65%),
         text-box: rgb("#2D4864"),
+        image-box: rgb("#58180D"),
       ),
       symbol-font: "EotE Symbol",
       text-font: "Exo 2",
@@ -353,6 +354,7 @@
         weak: rgb("E0F4FC"),
         alternate: rgb("E0F4FC").transparentize(65%),
         text-box: rgb("#2D4864"),
+        image-box: rgb("#F69337"),
       ),
       symbol-font: "GenesysGlyphsAndDice",
       text-font: "STIX Two Text",
@@ -374,6 +376,7 @@
         weak: rgb("D0E0D0").transparentize(65%),
         alternate: rgb("E0F4FC").transparentize(65%),
         text-box: rgb("#608060"),
+        image-box: rgb("#004000"),
       ),
       symbol-font: "GenesysGlyphsAndDice",
       text-font: "STIX Two Text",
@@ -763,7 +766,18 @@ block(
     )
   )
 )
+}
 
+
+#let image-box(content) = context {
+
+block(
+  // block will provide stroke with radius around the table
+  // we have to ensure the table doesn't fight it with its own stroke
+  fill: system.get().visual.colors.image-box,
+  inset: 6pt,
+  radius: 10pt,
+  content)
 }
 
 #let edged(body) = context {

@@ -45,12 +45,22 @@
 // create-system must be called first
 // id: unique id must be specified for the pc
 // attributes: Dictionary of PC attributes, default 2
-#add-pc("1", Brawn: 5, Presence: 1)
+#add-pc("1", Brawn: 3, Intellect: 3, Willpower: 3)
 
 // Set a skill to a rank
 // pc-id: string identifying PC
 // skills: Dictionary of skill name as rank as integer
-#set-skill("1", ("Brawl": 5, "Survival": 4))
+#set-skill("1", (
+  "Melee": 2,
+  "Coercion": 1,
+  "Astrogation": 1,
+  "Cool": 1,
+  "Computers": 1,
+  "Discipline": 1,
+  "Mechanics": 2,
+  "Medicine": 1,
+  "Resilience": 1,
+  "Education": 1))
 
 // Weapon to add, used for weapon table
 // id: id of PC to add weapon
@@ -61,25 +71,33 @@
 // crit: int of crit rating
 // abilities: array of content
 // extra-dice: string of dice symbols to add to dice pool
-#add-weapon("1", name: "Blaster 5000", range_in: "Long", damage: "12", abilities: ("Linked 1",))
+#add-weapon("1", name: "Thermal Cutter", skill: "Melee", range_in: "Engaged", crit: 4, damage: "4", extra-dice: "s", abilities: ("Inaccurate 1", "Burn 1"))
 
 #add-weapon("1", name: "Unarmed", skill: "Brawl", damage: "+0", crit: 5)
 
-// Theme styled text box
-#text-box(heading("Character Name")+"This is stuff about the character. Can also put an image here.")
-
 #table(
   columns: (90pt, 1fr),
-  [SPECIES],[dfd],
-  [CAREER],[dfd],
-  [SPECIALIZATION],[dfd],
+  table.cell(colspan: 2, [Dilapidation Prevention Officer Jame Pellian]),
+  [SPECIES],[Human],
+  [CAREER],[Technician],
+  [SPECIALIZATION],[Mechanic],
 )
+
+// Theme styled text box
+#text-box("Officer Jame enjoys the company of machines more than people, who they struggle to fully trust. They consider their role in the Great Work to be keeping all equipment operational in the face of dwindling supplies.")
+
+#align(center)[#image-box(image("example-pc.jpg", width: 280pt))]
 
 // image
 
+// Create a reference table of dice and symbols
+#symbols-table()
+
 #colbreak()
 
-#align(center, strong(text(size: 60pt, fill: rgb("#58180D"))[Character Name]))
+#align(center, strong(text(size: 60pt, fill: rgb("#58180D"))[Officer Jame]))
+
+#sw-defence(soak: "3", wounds-threshold: "13", strain-threshold: "13")
 
 #table(
   columns: 1fr,
@@ -93,10 +111,11 @@
 #weapons_table("1")
 
 #table(
-  columns: (20pt, 1fr),
+  columns: (70pt, 1fr),
   table.cell(colspan: 2)[EQUIPMENT],
-  [12],[Bandages],
-  table.cell(colspan: 2,[Magic 8 Ball]),
+  [Comlink],[Allows communication between other characters with comlinks.],
+  [2 Stimpacks],[Use a maneuver to heal 5 wounds to a living creature. Consumed on Use.],
+  [100 Republic Credits],[Money with which to buy equipment, information or cooperation.],
   table.cell(colspan: 2,box(height: 18pt)),
   table.cell(colspan: 2,box(height: 18pt)),
   table.cell(colspan: 2,box(height: 18pt)),
@@ -135,11 +154,8 @@
 #table(
   columns: (80pt, 1fr),
   table.cell(colspan: 2,[TALENTS AND ABILITIES]),
-  [Name],[#dice("dd"): Do stuff with this talent, spend #symbol[aa] for other stuff like #dice("bb").],
+  [Contraption],[Once per session, take a Contraption action, make a Hard (#dice("ddd")) Mechanics check to fashion a device to solve the current problem using just the tools and parts on hand.],
 )
-
-// Create a reference table of dice and symbols
-#symbols-table()
 
 #colbreak()
 
