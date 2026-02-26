@@ -333,6 +333,7 @@
         alternate: rgb("dadbd6").transparentize(65%),
         text-box: rgb("#2D4864"),
         image-box: rgb("#58180D"),
+        heading: rgb("#00C0F2"),
       ),
       symbol-font: "EotE Symbol",
       text-font: "Minion Pro",
@@ -356,6 +357,7 @@
         alternate: rgb("E0F4FC").transparentize(65%),
         text-box: rgb("#2D4864"),
         image-box: rgb("#F69337"),
+        heading: rgb("#00C0F2"),
       ),
       symbol-font: "GenesysGlyphsAndDice",
       text-font: "Minion Pro",
@@ -379,6 +381,7 @@
         alternate: rgb("E0F4FC").transparentize(65%),
         text-box: rgb("#608060"),
         image-box: rgb("#004000"),
+        heading: rgb("#608060"),
       ),
       symbol-font: "GenesysGlyphsAndDice",
       text-font: "Minion Pro",
@@ -823,9 +826,14 @@ block(
     }
   }
 
-  show heading: set text(size: 20pt)
-  show heading: set align(center)
-
+  let h_colour = system.get().visual.colors.heading
+  show heading: set text(h_colour, size: 20pt)
+  show heading.where(level: 1): upper
+  show heading.where(level: 1): set align(center)
+  show heading.where(level: 2): it => {
+    smallcaps(it.body + "      ")}
+  show heading.where(level: 2): underline.with(extent: -14pt, stroke: 1.2pt + rgb("#D1D2D4"), offset: 2pt)
   body
+  show heading: smallcaps
   
 }
