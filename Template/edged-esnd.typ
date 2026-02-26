@@ -336,6 +336,7 @@
       ),
       symbol-font: "EotE Symbol",
       text-font: "Exo 2",
+      attribute-font: "Bebas Neue Regular",
     )
   }
   if theme == "Genesys" {
@@ -344,7 +345,7 @@
       images: (
         statline-max: "img/Genesys/statline-max.png",
         statline: "img/Genesys/statline.png",
-        attributes: "img/Genesys/attributes.png",
+        attributes: "img/Genesys/Foundry/Stat_Block_0.png",
         defence: "img/Genesys/defence.png",
         background: "img/Genesys/background.png",
       ),
@@ -358,6 +359,7 @@
       ),
       symbol-font: "GenesysGlyphsAndDice",
       text-font: "STIX Two Text",
+      attribute-font: "Bebas Neue Regular",
     )
   }
   if theme == "Genesys-Green" {
@@ -366,7 +368,7 @@
       images: (
         statline-max: "img/Genesys-Green/statline-max.png",
         statline: "img/Genesys/statline.png",
-        attributes: "img/Genesys-Green/attributes.png",
+        attributes: "img/Genesys/Foundry/Stat_Block_0.png",
         defence: "img/Genesys/defence.png",
         background: "img/Genesys-Green/background.webp",
       ),
@@ -380,6 +382,7 @@
       ),
       symbol-font: "GenesysGlyphsAndDice",
       text-font: "STIX Two Text",
+      attribute-font: "Bebas Neue Regular",
    )
   }
 }
@@ -566,26 +569,34 @@
 // Draw attribute block of PC
 #let attributes(pc-id) = context {
   let pc = system.at(here()).at("pc").at(pc-id)
-  block({
-    let image-path = system.get().visual.images.attributes
-    image(image-path)
-    if image-path == "img/Star Wars/attributes.png" {
-      place(center + horizon, dx: -39.3%, dy: -0%, text(size: 20pt, strong(str(pc.at("attr").at("Brawn")))))
-      place(center + horizon, dx: -23.5%, dy: -0%, text(size: 20pt, strong(str(pc.at("attr").at("Agility")))))
-      place(center + horizon, dx: -7.8%, dy: -0%, text(size: 20pt, strong(str(pc.at("attr").at("Intellect")))))
-      place(center + horizon, dx: 7.8%, dy: -0%, text(size: 20pt, strong(str(pc.at("attr").at("Cunning")))))
-      place(center + horizon, dx: 23.5%, dy: -0%, text(size: 20pt, strong(str(pc.at("attr").at("Willpower")))))
-      place(center + horizon, dx: 39.3%, dy: -0%, text(size: 20pt, strong(str(pc.at("attr").at("Presence")))))
-    }
-    else {
-      place(center + horizon, dx: -41.5%, dy: -20%, text(size: 20pt, strong(str(pc.at("attr").at("Brawn")))))
-      place(center + horizon, dx: -25%, dy: -20%, text(size: 20pt, strong(str(pc.at("attr").at("Agility")))))
-      place(center + horizon, dx: -8.5%, dy: -20%, text(size: 20pt, strong(str(pc.at("attr").at("Intellect")))))
-      place(center + horizon, dx: 8.5%, dy: -20%, text(size: 20pt, strong(str(pc.at("attr").at("Cunning")))))
-      place(center + horizon, dx: 25%, dy: -20%, text(size: 20pt, strong(str(pc.at("attr").at("Willpower")))))
-      place(center + horizon, dx: 41.5%, dy: -20%, text(size: 20pt, strong(str(pc.at("attr").at("Presence")))))
-    }
-  })
+  let attr_font = system.get().visual.attribute-font
+  text(font: attr_font,
+    block({
+      let image-path = system.get().visual.images.attributes
+      image(image-path)
+      if image-path == "img/Star Wars/attributes.png" {
+        place(center + horizon, dx: -39.3%, dy: -0%, text(size: 20pt, strong(str(pc.at("attr").at("Brawn")))))
+        place(center + horizon, dx: -23.5%, dy: -0%, text(size: 20pt, strong(str(pc.at("attr").at("Agility")))))
+        place(center + horizon, dx: -7.8%, dy: -0%, text(size: 20pt, strong(str(pc.at("attr").at("Intellect")))))
+        place(center + horizon, dx: 7.8%, dy: -0%, text(size: 20pt, strong(str(pc.at("attr").at("Cunning")))))
+        place(center + horizon, dx: 23.5%, dy: -0%, text(size: 20pt, strong(str(pc.at("attr").at("Willpower")))))
+        place(center + horizon, dx: 39.3%, dy: -0%, text(size: 20pt, strong(str(pc.at("attr").at("Presence")))))
+      }
+      else {
+        place(center + horizon, dx: -41.5%, dy: -20%, text(size: 20pt, strong(str(pc.at("attr").at("Brawn")))))
+        place(center + horizon, dx: -25%, dy: -20%, text(size: 20pt, strong(str(pc.at("attr").at("Agility")))))
+        place(center + horizon, dx: -8.5%, dy: -20%, text(size: 20pt, strong(str(pc.at("attr").at("Intellect")))))
+        place(center + horizon, dx: 8.5%, dy: -20%, text(size: 20pt, strong(str(pc.at("attr").at("Cunning")))))
+        place(center + horizon, dx: 25%, dy: -20%, text(size: 20pt, strong(str(pc.at("attr").at("Willpower")))))
+        place(center + horizon, dx: 41.5%, dy: -20%, text(size: 20pt, strong(str(pc.at("attr").at("Presence")))))
+        place(center + horizon, dx: -40.8%, dy: 30%, text(white, size: 7pt, "BRAWN"))
+        place(center + horizon, dx: -24.4%, dy: 30%, text(white, size: 7pt, "AGILITY"))
+        place(center + horizon, dx: -8.2%, dy: 30%, text(white, size: 7pt, "INTELLECT"))
+        place(center + horizon, dx: 8.2%, dy: 30%, text(white, size: 7pt, "CUNNING"))
+        place(center + horizon, dx: 24.5%, dy: 30%, text(white, size: 7pt, "WILLPOWER"))
+        place(center + horizon, dx: 41%, dy: 30%, text(white, size: 7pt, "PRESENCE"))
+      }
+    }))
 }
 
 #set table(
