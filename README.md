@@ -36,7 +36,6 @@ There are many ways to use this template. Instructions are provided for typst.ap
 
 * Validate install process
 * Add examples
-* Remove text from green attributes
 * fonts
 * sw vehicle
 * Use method
