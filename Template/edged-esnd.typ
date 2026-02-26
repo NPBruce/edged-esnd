@@ -324,7 +324,7 @@
         statline: "img/Genesys/statline.png",
         attributes: "img/Star Wars/attributes.png",
         defence: "img/Genesys/defence.png",
-        background: "img/Star Wars/eotepage.jpg",
+        background: image("img/Star Wars/eotepage.jpg", width: 100%, height: 100%),
       ),
       colors: (
         strong: rgb("#354456"),
@@ -347,7 +347,7 @@
         statline: "img/Genesys/statline.png",
         attributes: "img/Genesys/Foundry/Stat_Block_0.png",
         defence: "img/Genesys/defence.png",
-        background: "img/Genesys/background.png",
+        background: rotate(90deg, reflow:true, image("img/Genesys/Foundry/Genesys Background.png", width: 100%, height: 100%)),
       ),
       colors: (
         strong: rgb("#F69337"),
@@ -370,7 +370,7 @@
         statline: "img/Genesys/statline.png",
         attributes: "img/Genesys/Foundry/Stat_Block_0.png",
         defence: "img/Genesys/defence.png",
-        background: "img/Genesys-Green/background.webp",
+        background: image("img/Genesys-Green/background.webp", width: 100%, height: 100%),
       ),
       colors: (
         strong: rgb("#608060"),
@@ -797,7 +797,7 @@ block(
     paper: "a4",
     columns: 2,
     margin: (x: 0.8cm, y: 0.8cm),
-    background: image(bg, width: 100%, height: 100%),
+    background: bg,
   )
   set columns(gutter: 15pt)
   set text(
