@@ -335,7 +335,7 @@
         image-box: rgb("#58180D"),
       ),
       symbol-font: "EotE Symbol",
-      text-font: "Exo 2",
+      text-font: "Minion Pro",
       attribute-font: "Bebas Neue Regular",
     )
   }
@@ -358,7 +358,7 @@
         image-box: rgb("#F69337"),
       ),
       symbol-font: "GenesysGlyphsAndDice",
-      text-font: "STIX Two Text",
+      text-font: "Minion Pro",
       attribute-font: "Bebas Neue Regular",
     )
   }
@@ -368,7 +368,7 @@
       images: (
         statline-max: "img/Genesys-Green/statline-max.png",
         statline: "img/Genesys/statline.png",
-        attributes: "img/Genesys/Foundry/Stat_Block_0.png",
+        attributes: "img/Genesys-Green/attributes.png",
         defence: "img/Genesys/defence.png",
         background: image("img/Genesys-Green/background.webp", width: 100%, height: 100%),
       ),
@@ -381,7 +381,7 @@
         image-box: rgb("#004000"),
       ),
       symbol-font: "GenesysGlyphsAndDice",
-      text-font: "STIX Two Text",
+      text-font: "Minion Pro",
       attribute-font: "Bebas Neue Regular",
    )
   }
