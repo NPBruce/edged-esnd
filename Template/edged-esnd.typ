@@ -746,7 +746,7 @@
   )
 }
 
-#let text-box(content) = context {
+#let side-bar(content) = context {
 
 block(
   // block will provide stroke with radius around the table
@@ -782,6 +782,23 @@ block(
 )
 }
 
+#let secondary-side-bar(content) = context {
+  block(
+    // block will provide stroke with radius around the table
+    // we have to ensure the table doesn't fight it with its own stroke
+    fill: system.get().visual.colors.text-box,
+    inset: 3pt,
+    box(
+      width: 1fr,
+      inset: 5pt,
+      stroke: (
+        top: 0.5pt + gradient.linear(white, white.transparentize(100%)),
+        left: 0.5pt + gradient.linear(white, white.transparentize(100%), angle: 90deg),
+      ),
+      text(white,content)
+    )
+  )
+}
 
 #let image-box(content) = context {
 

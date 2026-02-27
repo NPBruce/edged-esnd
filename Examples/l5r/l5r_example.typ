@@ -39,7 +39,7 @@
 
 #add-weapon("1", name: "Katana", skill: "Swords", range_in: "Engaged", damage: "+2", crit: 2)
 
-#text-box(heading("Yasuki Sachiko"))
+#side-bar(heading("Yasuki Sachiko"))
 
 #attributes("1")
 

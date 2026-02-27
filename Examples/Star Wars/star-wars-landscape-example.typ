@@ -84,7 +84,7 @@
 )
 
 // Theme styled text box
-#text-box("Officer Jame enjoys the company of machines more than people, who they struggle to fully trust. They consider their role in the Great Work to be keeping all equipment operational in the face of dwindling supplies.")
+#side-bar("Officer Jame enjoys the company of machines more than people, who they struggle to fully trust. They consider their role in the Great Work to be keeping all equipment operational in the face of dwindling supplies.")
 
 #align(center)[#image-box(image("example-pc.jpg", width: 280pt))]
 

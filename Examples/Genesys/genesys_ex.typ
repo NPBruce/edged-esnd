@@ -77,7 +77,7 @@
 #add-weapon("1", name: "Baseball Bat", skill: "Melee", range_in: "Engaged", damage: "+2", crit: 4, abilities: ("Inaccurate 1",), extra-dice: "s")
 
 // Theme styled text box
-#text-box(heading("Klevin")+"Attractive artist from Collingwood with a talent for larceny!")
+#side-bar(heading("Klevin")+"Attractive artist from Collingwood with a talent for larceny!")
 
 // Draw attribute block of specified PC
 #attributes("1")
@@ -169,4 +169,18 @@
 
 // skill-dice(int, int)
 // This function will return dice symbols for the skill check given attribute and skill rank numbers as paraters.
+= s-dice
+#lorem(50)
+== Dkjhdfd
+#lorem(50)
 
+
+
+=== Dkjdsfsdffd sd 
+#lorem(50)
+==== Dkjhdf sdf dfd
+#lorem(50)
+===== Dkjddfs dsf hdfd
+#lorem(50)
+====== Sdf Dkjddfs dsf hdfd
+#lorem(50)
