@@ -825,21 +825,18 @@ block(
       it
     }
   }
-  //let h_font = system.get().visual.attribute-font
-  let h_font = "Bebas Neue"
+  let h_font = system.get().visual.attribute-font
   let h_colour = system.get().visual.colors.heading
-  show heading.where(level: 1): upper
-  show heading.where(level: 1): set align(center)
-  show heading.where(level: 1): set text(h_colour, font: h_font, size: 45pt)
-  show heading.where(level: 2): set text(h_colour, font: h_font, size: 30pt)
-  show heading.where(level: 2): it => {smallcaps(it.body + "      ")}
-  show heading.where(level: 2): underline.with(extent: -14pt, stroke: 1.2pt + rgb("#D1D2D4"), offset: 2pt)
+  show heading.where(level: 1): it => {
+    align(center, upper(text(h_colour, font: h_font, size: 45pt, it.body)))
+  }
+  show heading.where(level: 2): it => {
+    underline(extent: -14pt, stroke: 1.2pt + rgb("#D1D2D4"), offset: 2pt, smallcaps(text(h_colour, font: h_font, size: 30pt, it.body + "      ")))
+  }
   show heading.where(level: 3): smallcaps
   show heading.where(level: 3): set text(h_colour, font: h_font, size: 16pt)
   show heading.where(level: 4): smallcaps
   show heading.where(level: 4): set text(rgb("#2E6DA4"), font: h_font, size: 14pt)
-  show heading.where(level: 5): smallcaps
-  show heading.where(level: 5): underline
   show heading.where(level: 5): it => {
     text(rgb("#F36B21"), font: h_font, size: 13pt, underline(stroke: 0.3pt, offset: 2pt, smallcaps(lower(it.body))))
   }
