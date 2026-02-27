@@ -184,3 +184,6 @@
 #lorem(50)
 ====== Sdf Dkjddfs dsf hdfd
 #lorem(50)
+
+#example([=== test dsfj
+#lorem(50)])

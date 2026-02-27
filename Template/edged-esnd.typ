@@ -746,6 +746,42 @@
   )
 }
 
+#let example(content) = context {
+
+block(
+  // block will provide stroke with radius around the table
+  // we have to ensure the table doesn't fight it with its own stroke
+  fill: system.get().visual.colors.text-box,
+  radius: 15pt,
+  block(
+    fill: gradient.linear(
+      (system.get().visual.colors.text-box, 0%),
+      (system.get().visual.colors.text-box, 50%),
+      (white.transparentize(100%), 50%),
+      (white.transparentize(100%), 100%),),
+      block(
+        inset: 3pt,
+        fill: gradient.linear(
+        (system.get().visual.colors.text-box, 0%),
+        (system.get().visual.colors.text-box, 50%),
+        (white.transparentize(100%), 50%),
+        (white.transparentize(100%), 100%),
+        angle: 90deg),
+        box(
+          width: 1fr,
+          //fill: system.get().visual.colors.text-box,
+          inset: 5pt,
+          stroke: (
+            top: 0.5pt + gradient.linear(white, white.transparentize(100%)),
+            left: 0.5pt + gradient.linear(white, white.transparentize(100%), angle: 90deg),
+          ),
+          text(white,content)
+        )
+    )
+  )
+)
+}
+
 #let side-bar(content) = context {
 
 block(

@@ -35,6 +35,7 @@ There are many ways to use this template. Instructions are provided for typst.ap
 ## Todo
 
 * Validate install process
+* Dice outline white when text white
 * Add examples
 * fonts
 * sw vehicle
