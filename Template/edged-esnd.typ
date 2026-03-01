@@ -19,11 +19,12 @@
 //    Force Point (Light): Z
 #let symbol(body) = context {
   let str_body = if type(body) == str {body} else {body.text}
-  let font = system.get().visual.symbol-font
+  let font = "GenesysGlyphsAndDice"
   if (system.get().dice == "Star Wars"){
     str_body = str_body.replace("t", "x")
     str_body = str_body.replace("h", "t")
     str_body = str_body.replace("d", "y")
+    font = "EotE Symbol"
   }
   for character in str_body.split("") {
     if character in ("z", "Y", "Z") {
@@ -63,7 +64,13 @@
 }
 
 #let draw-dice(space_size, color, body) = context {
-  text(font: system.get().visual.symbol-font,
+  let font = if (system.get().dice == "Star Wars") {
+    "EotE Symbol"
+  }
+  else {
+    "GenesysGlyphsAndDice"
+  }
+  text(font: font,
       fill: color,
     )[#bk-outline(space_size, body)]
 }
