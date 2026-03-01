@@ -508,8 +508,8 @@
       }
     }
     else {
-      if skill in data.at("pc").at(pc-id).at("skills") {
-        data.at("pc").at(pc-id).at("skills").remove(skill)
+      if skill in data.at("pc").at(id).at("skills") {
+        data.at("pc").at(id).at("skills").remove(skill)
       }
     }
     data
