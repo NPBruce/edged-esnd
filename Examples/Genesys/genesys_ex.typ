@@ -18,7 +18,7 @@
 //  * "Star Wars"
 //  * "Genesys"
 //  * "Genesys-Green"
-#create-system(type: "Modern Day", dice: "Star Wars")
+#create-system(type: "Modern Day")
 
 // Skill to add
 // category: category for skill table
@@ -96,9 +96,9 @@
 // current: value to put in line, default "".
 // name: name to put on image, default "".
 // max: If set will add a section for a maximum value and add this text.
-#statline(current: "3", max: "12", name: "WOUNDS")
+#statline(current: "3", max: "12", name: "Wounds")
 
-#statline(max: "11", name: "STRAIN")
+#statline(max: "11", name: "Strain")
 
 // Draw table of PC skills
 #skills_table("1")
@@ -136,14 +136,14 @@
 
 #table(
   columns: 1fr,
-  [TALENTS],
-  subheading([ARTISTIC APPRAISAL]),
+  [Talents],
+  subheading([Aristic Appraisal]),
   [#dice("dd"): Do stuff with this talent, spend #symbol[aa] for other stuff like #dice("bb").],
 )
 
 #table(
   columns: 1fr,
-  [CRITICAL INJURIES],
+  [Critical Injuries],
   [Compromised (#dice("dd")): Add #dice("p") to all skill checks.],
   box(height: 12pt),
   box(height: 12pt),
@@ -152,7 +152,7 @@
 
 #table(
   columns: (20pt, 1fr),
-  table.cell(colspan: 2)[EQUIPMENT],
+  table.cell(colspan: 2)[Equipment],
   [12],[Bandages],
   table.cell(colspan: 2,[Magic 8 Ball]),
   table.cell(colspan: 2,box(height: 12pt)),
@@ -226,11 +226,11 @@
 #table-heading("This is a table", 
   table(
     columns: 1fr,
-    [TALENTS],
-    subheading([ARTISTIC APPRAISAL]),
+    [Talents],
+    subheading([Artistic Appraisal]),
     [#dice("dd"): Do stuff with this talent, spend #symbol[aa] for other stuff like #dice("bb").],
     [#dice("dd"): Do stuff with this talent, spend #symbol[aa] for other stuff like #dice("bb").],
   )
 )
 
-Thhis is a test with #dice("ygbswpr") dice
+Thhis is a test with #dice("ygbswpr") dice and #symbol("adfhjklstcgpzYZ") symbols.

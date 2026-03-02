@@ -650,7 +650,7 @@
       table.cell(bebas-smallcaps(10pt, text(white, font: "Bebas Neue", strong(fields.remove("body")))), ..fields)
     }
     else {
-      table.cell(fill: fill_color, text(white, strong(cell)))
+      table.cell(fill: fill_color, bebas-smallcaps(10pt, text(white, font: "Bebas Neue", strong(cell))))
     }
   }),
 )
@@ -755,7 +755,7 @@
     }
   
   table(
-    columns: (1fr, 60pt, 48pt, 58pt),
+    columns: (1fr, 60pt, 60pt, 60pt),
     ..cells,
   )
 }
