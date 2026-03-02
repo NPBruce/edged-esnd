@@ -44,7 +44,7 @@
   }
 }
 
-#let bk-outline(space_size, body) = {
+#let draw-outline(space_size, body, color) = {
   let inner_scale = if system.get().dice == "Star Wars" {70%} else {100%}
   let outer_scale = if system.get().dice == "Star Wars" {85%} else {125%}
   box(
@@ -52,18 +52,28 @@
     height: 7pt,
     place(
           bottom + center,
-        text(
-          fill:black,
-          scale(
-          x: outer_scale, y: outer_scale,
-          body
-        ))
+          if(color == white){
+            text(
+              fill: black,
+              scale(
+              x: outer_scale, y: outer_scale,
+              body
+              )
+            )
+          }
+          else {
+            text(
+            scale(
+            x: outer_scale, y: outer_scale,
+            body
+          ))
+          }
         )+
       place(
       bottom + center,
       scale(
         x: inner_scale, y: inner_scale,
-          body
+          text(fill:color, body)
         )
     )
   )
@@ -76,9 +86,7 @@
   else {
     "GenesysGlyphsAndDice"
   }
-  text(font: font,
-      fill: color,
-    )[#bk-outline(space_size, body)]
+  text(font: font)[#draw-outline(space_size, body, color)]
 }
 
 #let w-dice = context {
