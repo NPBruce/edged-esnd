@@ -649,6 +649,9 @@
   }),
 )
 
+#let subheading-color = context {
+    system.get().visual.colors.mid
+}
 
 #let subheading-internal(..headers) = table.header(
     level: 2,
@@ -788,7 +791,7 @@ block(
     text(size: 11pt, fill: rgb("#2E6DA4"), font: system.get().visual.attribute-font, heading)
     parbreak()
   } +
-  text(fill: rgb("#d2222A"), content))
+  text(style: "italic", fill: rgb("#d2222A"), content))
 }
 
 
@@ -901,7 +904,7 @@ block(
 
   show table.cell: it => {
     if it.y == 0 {
-      set text(white)
+      set text(white, size: 12pt, font: "Bebas Neue")
       strong(it)
     } else {
       it
@@ -927,5 +930,11 @@ block(
   show heading.where(level: 6): it => {
     text(rgb("#F9A64A"), font: h_font, size: 10pt, it.body)
   }
+
+
+  set list(marker: text(rgb("#F36B21"), "•"))
+
+  set enum(numbering: n=> text(fill: rgb("#52644A"))[#n.])
+
   body
 }
