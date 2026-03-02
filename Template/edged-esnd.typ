@@ -754,110 +754,41 @@
 }
 
 #let example(content) = context {
-
 block(
-  // block will provide stroke with radius around the table
-  // we have to ensure the table doesn't fight it with its own stroke
   fill: black.transparentize(85%),
-  radius: 15pt,
-  block(
-    fill: gradient.linear(
-      (black.transparentize(85%), 0%),
-      (black.transparentize(85%), 50%),
-      (white.transparentize(100%), 50%),
-      (white.transparentize(100%), 100%),),
-      block(
-        inset: 3pt,
-        fill: gradient.linear(
-        (black.transparentize(85%), 0%),
-        (black.transparentize(85%), 50%),
-        (white.transparentize(100%), 50%),
-        (white.transparentize(100%), 100%),
-        angle: 90deg),
-        box(
-          width: 1fr,
-          //fill: system.get().visual.colors.text-box,
-          inset: 5pt,
-          text(content)
-        )
-    )
-  )
-)
+  inset: 5pt,
+  radius: (bottom-right: 15pt),
+      text(content))
 }
 
 #let read-aloud(content) = context {
 block(
-  // block will provide stroke with radius around the table
-  // we have to ensure the table doesn't fight it with its own stroke
-  stroke: red,
-  fill: white,
-  radius: 15pt,
-  block(
-    fill: gradient.linear(
-      (white, 0%),
-      (white, 50%),
-      (white.transparentize(100%), 50%),
-      (white.transparentize(100%), 100%),),
-      block(
-        inset: 3pt,
-        fill: gradient.linear(
-        (white, 0%),
-        (white, 50%),
-        (white.transparentize(100%), 50%),
-        (white.transparentize(100%), 100%),
-        angle: 90deg),
-        box(
-          width: 1fr,
-          //fill: system.get().visual.colors.text-box,
-          inset: 5pt,
-          text(content)
-        )
-    )
-  )
-)
+  stroke: 2.5pt + tiling(size: (2pt, 2pt))[#place(line(stroke: red, start: (0%, 0%), end: (100%, 100%)))],
+  inset: 5pt,
+  radius: (bottom-right: 15pt),
+  text(content))
 }
 
 
 #let side-bar(content) = context {
-
-block(
-  // block will provide stroke with radius around the table
-  // we have to ensure the table doesn't fight it with its own stroke
-  fill: system.get().visual.colors.text-box,
-  radius: 30pt,
   block(
-    fill: gradient.linear(
-      (system.get().visual.colors.text-box, 0%),
-      (system.get().visual.colors.text-box, 50%),
-      (white.transparentize(100%), 50%),
-      (white.transparentize(100%), 100%),),
-      block(
-        inset: 3pt,
-        fill: gradient.linear(
-        (system.get().visual.colors.text-box, 0%),
-        (system.get().visual.colors.text-box, 50%),
-        (white.transparentize(100%), 50%),
-        (white.transparentize(100%), 100%),
-        angle: 90deg),
-        box(
-          width: 1fr,
-          //fill: system.get().visual.colors.text-box,
-          inset: 5pt,
-          stroke: (
-            top: 0.5pt + gradient.linear(white, white.transparentize(100%)),
-            left: 0.5pt + gradient.linear(white, white.transparentize(100%), angle: 90deg),
-          ),
-          text(white,content)
-        )
+    fill: system.get().visual.colors.text-box,
+    inset: 3pt,
+    radius: (bottom-right: 30pt),
+    box(
+      width: 1fr,
+      inset: 5pt,
+      stroke: (
+        top: 0.5pt + gradient.linear(white, white.transparentize(100%)),
+        left: 0.5pt + gradient.linear(white, white.transparentize(100%), angle: 90deg),
+      ),
+      text(white,content)
     )
   )
-)
 }
 
 #let secondary-side-bar(content) = context {
   block(
-    // block will provide stroke with radius around the table
-    // we have to ensure the table doesn't fight it with its own stroke
     fill: system.get().visual.colors.text-box,
     inset: 3pt,
     box(
@@ -873,14 +804,49 @@ block(
 }
 
 #let image-box(content) = context {
+  block(
+    fill: system.get().visual.colors.image-box,
+    inset: 6pt,
+    radius: 10pt,
+    content)
+}
 
-block(
-  // block will provide stroke with radius around the table
-  // we have to ensure the table doesn't fight it with its own stroke
-  fill: system.get().visual.colors.image-box,
-  inset: 6pt,
-  radius: 10pt,
-  content)
+#let disclaimer(content) = context {
+  block(
+    inset: 6pt,
+    //stroke: 1.5pt + tiling(place(line(start: (0%, 0%), end: (100%, 33%)))),
+    stroke: (
+      left: 1.5pt + gradient.linear(
+        (red.transparentize(100%), 0%),
+        (red.transparentize(100%), 66%),
+        (red, 67%),
+        (red, 100%),
+      angle: 90deg),
+      right: 1.5pt + gradient.linear(
+        (red, 0%),
+        (red, 33%),
+        (red.transparentize(100%), 34%),
+        (red.transparentize(100%), 100%),
+      angle: 90deg),
+      top: 1.5pt + gradient.linear(
+        (red.transparentize(100%), 0%),
+        (red.transparentize(100%), 66%),
+        (red, 67%),
+        (red, 100%),
+      ),
+      bottom: 1.5pt + gradient.linear(
+        (red, 0%),
+        (red, 33%),
+        (red.transparentize(100%), 34%),
+        (red.transparentize(100%), 100%),
+      ),
+      //right: (thickness: 1.5pt, paint: red, dash: (50pt, 20pt)),
+      //top: (thickness: 1.5pt, paint: red, dash: (50pt, 20pt)),
+      //bottom: (thickness: 1.5pt, paint: red, dash: (50pt, 0pt)),
+    ),
+//    stroke: (dash: (50pt, 2000pt)),
+    //stroke: (dash: (50pt, 2000pt)),
+    content)
 }
 
 #let edged(body) = context {

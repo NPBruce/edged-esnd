@@ -202,32 +202,7 @@
 #lorem(50)])
 
 
-#let half-fill(colour, angle: 0deg) = gradient.linear(
-      (colour, 0%),
-      (colour, 50%),
-      (white.transparentize(100%), 50%),
-      (white.transparentize(100%), 100%),
-      angle: angle)
+#disclaimer([=== test dsfj
 
-#block(
-  fill: white,
-  radius: 30pt,
-  stroke: red,
-  block(
-    stroke: (
-      top: red,
-      bottom: half-fill(red),
-      left: red,
-      right: half-fill(red, angle: 90deg)),
-    fill: half-fill(white),
-      block(
-        inset: 3pt,
-        fill: half-fill(white, angle: 90deg),
-        box(
-          width: 1fr,
-          inset: 5pt,
-          text(lorem(20))
-      )
-      )
-  )
-)
+#lorem(50)])
+
