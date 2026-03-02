@@ -602,11 +602,45 @@
     }))
 }
 
-#let characteristics-block-genesys(characteristics) = context {
+#let characteristics-block-genesys-all(characteristics, soak, wounds, melee-defense, ranged-defense, strain) = context {
   let attr_font = system.get().visual.attribute-font
+  let image-path = "img/Genesys/Foundry/Stat_Block_4.png"
   text(font: attr_font,
     block({
-      let image-path = system.get().visual.images.attributes
+      image(image-path)
+      place(center + horizon, dx: -41.3%, dy: -32%, text(size: 20pt, strong(str(characteristics.at("Brawn")))))
+      place(center + horizon, dx: -25%, dy: -32%, text(size: 20pt, strong(str(characteristics.at("Agility")))))
+      place(center + horizon, dx: -8.4%, dy: -32%, text(size: 20pt, strong(str(characteristics.at("Intellect")))))
+      place(center + horizon, dx: 8.0%, dy: -32%, text(size: 20pt, strong(str(characteristics.at("Cunning")))))
+      place(center + horizon, dx: 24.5%, dy: -32%, text(size: 20pt, strong(str(characteristics.at("Willpower")))))
+      place(center + horizon, dx: 41.0%, dy: -32%, text(size: 20pt, strong(str(characteristics.at("Presence")))))
+      place(center + horizon, dx: -40.8%, dy: -3%, text(white, size: 8pt, "BRAWN"))
+      place(center + horizon, dx: -24.4%, dy: -3%, text(white, size: 8pt, "AGILITY"))
+      place(center + horizon, dx: -8.2%, dy: -3%, text(white, size: 8pt, "INTELLECT"))
+      place(center + horizon, dx: 8.2%, dy: -3%, text(white, size: 8pt, "CUNNING"))
+      place(center + horizon, dx: 24.5%, dy: -3%, text(white, size: 8pt, "WILLPOWER"))
+      place(center + horizon, dx: 41%, dy: -3%, text(white, size: 8pt, "PRESENCE"))
+
+      place(center + horizon, dx: -37.0%, dy: 38%, text(size: 17pt, strong(str(soak))))
+      place(center + horizon, dx: -37%, dy: 20%, text(white, style: "italic",size: 8pt, "Soak Value"))
+
+      place(center + horizon, dx: -12.5%, dy: 38%, text(size: 17pt, strong(str(wounds))))
+      place(center + horizon, dx: -12.5%, dy: 20%, text(white, style: "italic",size: 8pt, "Wound Threshold"))
+
+      place(center + horizon, dx: 12.5%, dy: 38%, text(size: 17pt, strong(str(strain))))
+      place(center + horizon, dx: 12.5%, dy: 20%, text(white, style: "italic",size: 8pt, "Strain Threshold"))
+
+      place(center + horizon, dx: 33%, dy: 38%, text(size: 17pt, strong(str(melee-defense))))
+      place(center + horizon, dx: 41%, dy: 38%, text(size: 17pt, strong(str(ranged-defense))))
+      place(center + horizon, dx: 37%, dy: 20%, text(white, style: "italic",size: 8pt, "M/R Defense"))
+}))
+}
+
+#let characteristics-block-genesys-base(characteristics) = context {
+  let attr_font = system.get().visual.attribute-font
+  let image-path = system.get().visual.images.attributes
+  text(font: attr_font,
+    block({
       image(image-path)
       place(center + horizon, dx: -41.3%, dy: -20%, text(size: 20pt, strong(str(characteristics.at("Brawn")))))
       place(center + horizon, dx: -25%, dy: -20%, text(size: 20pt, strong(str(characteristics.at("Agility")))))
@@ -623,13 +657,52 @@
     }))
 }
 
-#let characteristics-block(characteristics) = context {
+#let characteristics-block-genesys-rival(characteristics, soak, wounds, melee-defense, ranged-defense) = context {
+  let attr_font = system.get().visual.attribute-font
+  let image-path = "img/Genesys/Foundry/Stat_Block_3.png"
+  text(font: attr_font,
+    block({
+      image(image-path)
+      place(center + horizon, dx: -41.3%, dy: -32%, text(size: 20pt, strong(str(characteristics.at("Brawn")))))
+      place(center + horizon, dx: -25%, dy: -32%, text(size: 20pt, strong(str(characteristics.at("Agility")))))
+      place(center + horizon, dx: -8.4%, dy: -32%, text(size: 20pt, strong(str(characteristics.at("Intellect")))))
+      place(center + horizon, dx: 8.0%, dy: -32%, text(size: 20pt, strong(str(characteristics.at("Cunning")))))
+      place(center + horizon, dx: 24.5%, dy: -32%, text(size: 20pt, strong(str(characteristics.at("Willpower")))))
+      place(center + horizon, dx: 41.0%, dy: -32%, text(size: 20pt, strong(str(characteristics.at("Presence")))))
+      place(center + horizon, dx: -40.8%, dy: -3%, text(white, size: 8pt, "BRAWN"))
+      place(center + horizon, dx: -24.4%, dy: -3%, text(white, size: 8pt, "AGILITY"))
+      place(center + horizon, dx: -8.2%, dy: -3%, text(white, size: 8pt, "INTELLECT"))
+      place(center + horizon, dx: 8.2%, dy: -3%, text(white, size: 8pt, "CUNNING"))
+      place(center + horizon, dx: 24.5%, dy: -3%, text(white, size: 8pt, "WILLPOWER"))
+      place(center + horizon, dx: 41%, dy: -3%, text(white, size: 8pt, "PRESENCE"))
+
+      place(center + horizon, dx: -25.0%, dy: 38%, text(size: 17pt, strong(str(soak))))
+      place(center + horizon, dx: -25%, dy: 20%, text(white, style: "italic",size: 8pt, "Soak Value"))
+
+      place(center + horizon, dx: 0%, dy: 38%, text(size: 17pt, strong(str(wounds))))
+      place(center + horizon, dx: 0%, dy: 20%, text(white, style: "italic",size: 8pt, "Wound Threshold"))
+
+      place(center + horizon, dx: 21.0%, dy: 38%, text(size: 17pt, strong(str(melee-defense))))
+      place(center + horizon, dx: 28.5%, dy: 38%, text(size: 17pt, strong(str(ranged-defense))))
+      place(center + horizon, dx: 25%, dy: 20%, text(white, style: "italic",size: 8pt, "M/R Defense"))
+}))
+}
+
+#let characteristics-block(characteristics, soak: "", wounds: "", ranged-defense: "", melee-defense: "", strain: "") = context {
   let image-path = system.get().visual.images.attributes
   if image-path == "img/Star Wars/attributes.png" {
     characteristics-block-sw(characteristics)
   }
   else {
-    characteristics-block-genesys(characteristics)
+    if (strain != "") {
+      characteristics-block-genesys-all(characteristics, soak, wounds, melee-defense, ranged-defense, strain)
+    }
+    else if (soak != "") {
+      characteristics-block-genesys-rival(characteristics, soak, wounds, melee-defense, ranged-defense)
+    }
+    else {
+      characteristics-block-genesys-base(characteristics)
+    }
   }
 }
 
@@ -642,7 +715,7 @@
 #let power-bar(combat, social, general) = {
   h(1fr)
   box({
-    image("/Template/img/Genesys/Foundry/Stat Bar.png", width: 44%)
+    image("img/Genesys/Foundry/Stat Bar.png", width: 44%)
     place(center + horizon, dx: -24%, dy: -5%, text(size: 16pt, font: "Bebas Neue", strong(str(combat))))
     place(center + horizon, dx: 6%, dy: -5%, text(size: 16pt, font: "Bebas Neue", strong(str(social))))
     place(center + horizon, dx: 35.5%, dy: -5%, text(size: 16pt, font: "Bebas Neue", strong(str(general))))
@@ -672,7 +745,7 @@
   if(general-power != "") {
     power-bar(combat-power, social-power, general-power)
   }
-  characteristics-block(_characteristics)
+  characteristics-block(_characteristics, soak: soak, wounds: wounds, melee-defense: melee-defense, ranged-defense: ranged-defense, strain: strain)
 }
 
 #let table-heading(heading, table) = {

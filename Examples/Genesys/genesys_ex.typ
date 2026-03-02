@@ -262,8 +262,18 @@ Thhis is a test with #dice("ygbswpr") dice and #symbol("adfhjklstcgpzYZ") symbol
 #stat-block(
   characteristics: (Brawn: "2", Agility: "2", Intellect: "3", Cunning: "4", Willpower: "5", Presence: "1"),
   soak: "4",
+  wounds: "8",
   ranged-defense: "1",
   melee-defense: "0",
+)
+
+#stat-block(
+  characteristics: (Brawn: "2", Agility: "2", Intellect: "3", Cunning: "4", Willpower: "5", Presence: "1"),
+  soak: "4",
+  wounds: "8",
+  ranged-defense: "1",
+  melee-defense: "0",
+  strain: 10,
 )
 
 
