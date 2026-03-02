@@ -811,42 +811,42 @@ block(
     content)
 }
 
-#let disclaimer(content) = context {
+#let disclaimer(heading: "", content) = context {
+  let main_colour = rgb("#d2222A")
   block(
     inset: 6pt,
     //stroke: 1.5pt + tiling(place(line(start: (0%, 0%), end: (100%, 33%)))),
     stroke: (
       left: 1.5pt + gradient.linear(
-        (red.transparentize(100%), 0%),
-        (red.transparentize(100%), 66%),
-        (red, 67%),
-        (red, 100%),
+        (main_colour.transparentize(100%), 0%),
+        (main_colour.transparentize(100%), 66%),
+        (main_colour, 67%),
+        (main_colour, 100%),
       angle: 90deg),
       right: 1.5pt + gradient.linear(
-        (red, 0%),
-        (red, 33%),
-        (red.transparentize(100%), 34%),
-        (red.transparentize(100%), 100%),
+        (main_colour, 0%),
+        (main_colour, 33%),
+        (main_colour.transparentize(100%), 34%),
+        (main_colour.transparentize(100%), 100%),
       angle: 90deg),
       top: 1.5pt + gradient.linear(
-        (red.transparentize(100%), 0%),
-        (red.transparentize(100%), 66%),
-        (red, 67%),
-        (red, 100%),
+        (main_colour.transparentize(100%), 0%),
+        (main_colour.transparentize(100%), 66%),
+        (main_colour, 67%),
+        (main_colour, 100%),
       ),
       bottom: 1.5pt + gradient.linear(
-        (red, 0%),
-        (red, 33%),
-        (red.transparentize(100%), 34%),
-        (red.transparentize(100%), 100%),
+        (main_colour, 0%),
+        (main_colour, 33%),
+        (main_colour.transparentize(100%), 34%),
+        (main_colour.transparentize(100%), 100%),
       ),
-      //right: (thickness: 1.5pt, paint: red, dash: (50pt, 20pt)),
-      //top: (thickness: 1.5pt, paint: red, dash: (50pt, 20pt)),
-      //bottom: (thickness: 1.5pt, paint: red, dash: (50pt, 0pt)),
     ),
-//    stroke: (dash: (50pt, 2000pt)),
-    //stroke: (dash: (50pt, 2000pt)),
-    content)
+    if(heading != "") {
+      smallcaps(align(center, text(size: 16pt, fill: main_colour, font: system.get().visual.attribute-font, heading)))
+    } +
+    text(fill: main_colour, content)
+  )
 }
 
 #let edged(body) = context {

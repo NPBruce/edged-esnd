@@ -202,7 +202,6 @@
 #lorem(50)])
 
 
-#disclaimer([=== test dsfj
+#disclaimer(heading: lorem(3), lorem(50))
 
-#lorem(50)])
-
+#disclaimer(lorem(50))
