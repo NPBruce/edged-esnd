@@ -759,12 +759,16 @@
   )
 }
 
-#let example(content) = context {
+#let example(heading: "", content) = context {
 block(
   fill: black.transparentize(85%),
   inset: 5pt,
   radius: (bottom-right: 15pt),
-      text(content))
+  if(heading != "") {
+    text(size: 11pt, fill: rgb("#2E6DA4"), font: system.get().visual.attribute-font, heading)
+    parbreak()
+  } +
+  text(content))
 }
 
 #let read-aloud(heading: "", content) = context {
@@ -780,7 +784,7 @@ block(
 }
 
 
-#let side-bar(content) = context {
+#let side-bar(heading: "", content) = context {
   block(
     fill: system.get().visual.colors.text-box,
     inset: 3pt,
@@ -792,12 +796,15 @@ block(
         top: 0.5pt + gradient.linear(white, white.transparentize(100%)),
         left: 0.5pt + gradient.linear(white, white.transparentize(100%), angle: 90deg),
       ),
+      if(heading != "") {
+        underline(stroke: 0.3pt, offset: 2pt, bebas-smallcaps(16pt, align(center, text(weight: "bold", fill: rgb("#F36B21"), font: system.get().visual.attribute-font, heading))))
+      } +
       text(white,content)
     )
   )
 }
 
-#let secondary-side-bar(content) = context {
+#let secondary-side-bar(heading: "", content) = context {
   block(
     fill: system.get().visual.colors.text-box,
     inset: 3pt,
@@ -808,6 +815,9 @@ block(
         top: 0.5pt + gradient.linear(white, white.transparentize(100%)),
         left: 0.5pt + gradient.linear(white, white.transparentize(100%), angle: 90deg),
       ),
+      if(heading != "") {
+        underline(stroke: 0.3pt, offset: 2pt, bebas-smallcaps(16pt, align(center, text(weight: "bold", fill: rgb("#F36B21"), font: system.get().visual.attribute-font, heading))))
+      } +
       text(white,content)
     )
   )

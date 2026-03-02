@@ -193,9 +193,9 @@
 
 #lorem(50)
 
-#example([=== test dsfj
+#example(heading: lorem(3), lorem(50))
 
-#lorem(50)])
+#example(lorem(50))
 
 #read-aloud(heading: lorem(3), lorem(50))
 
@@ -204,3 +204,11 @@
 #disclaimer(heading: lorem(3), lorem(50))
 
 #disclaimer(lorem(50))
+
+#side-bar(heading: lorem(3), lorem(50))
+
+#side-bar(lorem(50))
+
+#secondary-side-bar(heading: lorem(3), lorem(50))
+
+#secondary-side-bar(lorem(50))
