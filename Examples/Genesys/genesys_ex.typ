@@ -25,9 +25,9 @@
 // skill: name of skill
 // attribute: "Brawn", "Agility", "Intellect", "Cunning", "Willpower" or "Presence"
 // id: if specified only add to this PC
-#add-skill("KNOWLEDGE", "Academics", "Intellect")
-#add-skill("KNOWLEDGE", "Alien Cultures", "Intellect")
-#add-skill("KNOWLEDGE", "Alien Technology", "Intellect")
+#add-skill("Knowledge", "Academics", "Intellect")
+#add-skill("Knowledge", "Alien Cultures", "Intellect")
+#add-skill("Knowledge", "Alien Technology", "Intellect")
 #add-skill("COMBAT", "Ranged", "Brawn")
 #add-skill("GENERAL", "Invocation", "Willpower")
 

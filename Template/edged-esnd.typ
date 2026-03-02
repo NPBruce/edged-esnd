@@ -253,47 +253,47 @@
 }
 
 #let genesys_skills() = {(
-  "Brawl": (attribute: "Brawn", category: "COMBAT"),
-  "Gunnery": (attribute: "Agility", category: "COMBAT", setting: ("Steampunk", "Weird War", "Modern Day", "Science Fiction", "Space Opera")),
-  "Melee": (attribute: "Brawn", category: "COMBAT", setting: ("Steampunk", "Weird War", "Modern Day", "Science Fiction", "Space Opera")),
-  "Melee (Heavy)": (attribute: "Brawn", category: "COMBAT", setting: ("Fantasy")),
-  "Melee (Light)": (attribute: "Brawn", category: "COMBAT", setting: ("Fantasy")),
-  "Ranged": (attribute: "Agility", category: "COMBAT", setting: ("Fantasy")),
-  "Ranged (Heavy)": (attribute: "Agility", category: "COMBAT", setting: ("Steampunk", "Weird War", "Modern Day", "Science Fiction", "Space Opera")),
-  "Ranged (Light)": (attribute: "Agility",  category: "COMBAT", setting: ("Steampunk", "Weird War", "Modern Day", "Science Fiction", "Space Opera")),
+  "Brawl": (attribute: "Brawn", category: "Combat"),
+  "Gunnery": (attribute: "Agility", category: "Combat", setting: ("Steampunk", "Weird War", "Modern Day", "Science Fiction", "Space Opera")),
+  "Melee": (attribute: "Brawn", category: "Combat", setting: ("Steampunk", "Weird War", "Modern Day", "Science Fiction", "Space Opera")),
+  "Melee (Heavy)": (attribute: "Brawn", category: "Combat", setting: ("Fantasy")),
+  "Melee (Light)": (attribute: "Brawn", category: "Combat", setting: ("Fantasy")),
+  "Ranged": (attribute: "Agility", category: "Combat", setting: ("Fantasy")),
+  "Ranged (Heavy)": (attribute: "Agility", category: "Combat", setting: ("Steampunk", "Weird War", "Modern Day", "Science Fiction", "Space Opera")),
+  "Ranged (Light)": (attribute: "Agility",  category: "Combat", setting: ("Steampunk", "Weird War", "Modern Day", "Science Fiction", "Space Opera")),
 
   "Arcana": (attribute: "Intellect", category: "MAGIC", setting: ("Fantasy")),
   "Divine": (attribute: "Willpower", category: "MAGIC", setting: ("Fantasy")),
   "Primal": (attribute: "Cunning", category: "MAGIC", setting: ("Fantasy")),
 
-  "Charm": (attribute: "Presence", category: "SOCIAL"),
-  "Coercion": (attribute: "Willpower", category: "SOCIAL"),
-  "Deception": (attribute: "Cunning", category: "SOCIAL"),
-  "Leadership": (attribute: "Presence", category: "SOCIAL"),
-  "Negotiation": (attribute: "Presence", category: "SOCIAL"),
+  "Charm": (attribute: "Presence", category: "Social"),
+  "Coercion": (attribute: "Willpower", category: "Social"),
+  "Deception": (attribute: "Cunning", category: "Social"),
+  "Leadership": (attribute: "Presence", category: "Social"),
+  "Negotiation": (attribute: "Presence", category: "Social"),
 
-  "Alchemy": (attribute: "Intellect", category: "GENERAL", setting: ("Fantasy", "Steampunk", "Weird War")),
-  "Astrocartography": (attribute: "Intellect", category: "GENERAL", setting: ("Space Opera")),
-  "Athletics": (attribute: "Brawn", category: "GENERAL"),
-  "Computers": (attribute: "Intellect", category: "GENERAL", setting: ("Modern Day", "Science Fiction", "Space Opera")),
-  "Cool": (attribute: "Presence", category: "GENERAL"),
-  "Coordination": (attribute: "Agility", category: "GENERAL"),
-  "Discipline": (attribute: "Willpower", category: "GENERAL"),
-  "Driving": (attribute: "Agility", category: "GENERAL", setting: ("Steampunk", "Weird War", "Modern Day", "Science Fiction", "Space Opera")),
-  "Mechanics": (attribute: "Intellect", category: "GENERAL"),
-  "Medicine": (attribute: "Intellect", category: "GENERAL"),
-  "Operating": (attribute: "Intellect", category: "GENERAL"),
-  "Perception": (attribute: "Cunning", category: "GENERAL"),
-  "Piloting": (attribute: "Agility", category: "GENERAL", setting: ("Weird War", "Modern Day", "Science Fiction", "Space Opera")),
-  "Resilience": (attribute: "Brawn", category: "GENERAL"),
-  "Riding": (attribute: "Agility", category: "GENERAL", setting: ("Fantasy", "Steampunk")),
-  "Skulduggery": (attribute: "Cunning", category: "GENERAL"),
-  "Stealth": (attribute: "Agility", category: "GENERAL"),
-  "Streetwise": (attribute: "Cunning", category: "GENERAL"),
-  "Survival": (attribute: "Cunning", category: "GENERAL"),
-  "Vigilance": (attribute: "Willpower", category: "GENERAL"),
+  "Alchemy": (attribute: "Intellect", category: "General", setting: ("Fantasy", "Steampunk", "Weird War")),
+  "Astrocartography": (attribute: "Intellect", category: "General", setting: ("Space Opera")),
+  "Athletics": (attribute: "Brawn", category: "General"),
+  "Computers": (attribute: "Intellect", category: "General", setting: ("Modern Day", "Science Fiction", "Space Opera")),
+  "Cool": (attribute: "Presence", category: "General"),
+  "Coordination": (attribute: "Agility", category: "General"),
+  "Discipline": (attribute: "Willpower", category: "General"),
+  "Driving": (attribute: "Agility", category: "General", setting: ("Steampunk", "Weird War", "Modern Day", "Science Fiction", "Space Opera")),
+  "Mechanics": (attribute: "Intellect", category: "General"),
+  "Medicine": (attribute: "Intellect", category: "General"),
+  "Operating": (attribute: "Intellect", category: "General"),
+  "Perception": (attribute: "Cunning", category: "General"),
+  "Piloting": (attribute: "Agility", category: "General", setting: ("Weird War", "Modern Day", "Science Fiction", "Space Opera")),
+  "Resilience": (attribute: "Brawn", category: "General"),
+  "Riding": (attribute: "Agility", category: "General", setting: ("Fantasy", "Steampunk")),
+  "Skulduggery": (attribute: "Cunning", category: "General"),
+  "Stealth": (attribute: "Agility", category: "General"),
+  "Streetwise": (attribute: "Cunning", category: "General"),
+  "Survival": (attribute: "Cunning", category: "General"),
+  "Vigilance": (attribute: "Willpower", category: "General"),
 
-  "Knowledge": (attribute: "Intellect", category: "KNOWLEDGE"),
+  "Knowledge": (attribute: "Intellect", category: "Knowledge"),
 )}
 
 #let trimmed_skills(setting) = {
@@ -313,24 +313,24 @@
 
   if setting == "Star Wars" {
     base-setting = "Science Fiction"
-    skills.insert("Lightsaber", (attribute: "Brawn", category: "COMBAT"))
+    skills.insert("Lightsaber", (attribute: "Brawn", category: "Combat"))
     
     skills.remove("Driving")
     skills.remove("Operating")
     skills.remove("Astrocartography")
-    skills.insert("Astrogation", (attribute: "Intellect", category: "GENERAL"))
+    skills.insert("Astrogation", (attribute: "Intellect", category: "General"))
     skills.remove("Piloting")
-    skills.insert("Piloting (Planetary)", (attribute: "Agility", category: "GENERAL"))
-    skills.insert("Piloting (Space)", (attribute: "Agility", category: "GENERAL"))
+    skills.insert("Piloting (Planetary)", (attribute: "Agility", category: "General"))
+    skills.insert("Piloting (Space)", (attribute: "Agility", category: "General"))
 
     skills.remove("Knowledge")
-    skills.insert("Core Worlds", (attribute: "Intellect", category: "KNOWLEDGE"))
-    skills.insert("Education", (attribute: "Intellect", category: "KNOWLEDGE"))
-    skills.insert("Lore", (attribute: "Intellect", category: "KNOWLEDGE"))
-    skills.insert("Outer Rim", (attribute: "Intellect", category: "KNOWLEDGE"))
-    skills.insert("Underworld", (attribute: "Intellect", category: "KNOWLEDGE"))
-    skills.insert("Warfare", (attribute: "Intellect", category: "KNOWLEDGE"))
-    skills.insert("Xenology", (attribute: "Intellect", category: "KNOWLEDGE"))
+    skills.insert("Core Worlds", (attribute: "Intellect", category: "Knowledge"))
+    skills.insert("Education", (attribute: "Intellect", category: "Knowledge"))
+    skills.insert("Lore", (attribute: "Intellect", category: "Knowledge"))
+    skills.insert("Outer Rim", (attribute: "Intellect", category: "Knowledge"))
+    skills.insert("Underworld", (attribute: "Intellect", category: "Knowledge"))
+    skills.insert("Warfare", (attribute: "Intellect", category: "Knowledge"))
+    skills.insert("Xenology", (attribute: "Intellect", category: "Knowledge"))
   }
   
   return skills
@@ -633,41 +633,29 @@
     else { rgb("E0F4FC").transparentize(65%) },
 )
 
-#let subheading(..headers) = table.header(
-    level: 2,
-    ..headers.pos().map(cell => {
-    if cell.func() == table.cell {
-      let fields = cell.fields()
-      if not "fill" in fields {
-        fields.insert("fill", rgb("#123456"))
-      }
-      table.cell(text(white, strong(fields.remove("body"))), ..fields)
-    }
-    else {
-      table.cell(fill: rgb("#123456"), text(white, strong(cell)))
-    }
-  }),
-)
-
 #let subheading-color = context {
     system.get().visual.colors.mid
 }
 
-#let subheading-internal(..headers) = table.header(
+#let subheading-color(fill_color, ..headers) = table.header(
     level: 2,
     ..headers.pos().map(cell => {
     if cell.func() == table.cell {
       let fields = cell.fields()
       if not "fill" in fields {
-        fields.insert("fill", system.get().visual.colors.mid)
+        fields.insert("fill", fill_color)
       }
-      table.cell(text(white, strong(fields.remove("body"))), ..fields)
+      table.cell(bebas-smallcaps(10pt, text(white, font: "Bebas Neue", strong(fields.remove("body")))), ..fields)
     }
     else {
-      table.cell(fill: system.get().visual.colors.mid, text(white, strong(cell)))
+      table.cell(fill: fill_color, text(white, strong(cell)))
     }
   }),
 )
+
+#let subheading(..headers) = subheading-color(rgb("#123456"), ..headers)
+
+#let subheading-internal(..headers) = subheading-color(system.get().visual.colors.mid, ..headers)
 
 #show table.cell: it => {
   if it.y == 0 {
@@ -907,6 +895,7 @@ block(
       set text(white, size: 12pt, font: "Bebas Neue")
       strong(it)
     } else {
+      set text(size: 7.25pt)
       it
     }
   }
