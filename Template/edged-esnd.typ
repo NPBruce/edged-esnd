@@ -623,14 +623,21 @@
     }))
 }
 
+#let table-heading(heading, table) = {
+  set par(spacing: 4pt)
+  text(rgb("#2E6DA4"), size: 15pt, font: "Bebas Neue", strong(heading))
+  table
+}
+
 #set table(
   stroke: 0.5pt,
   inset: 4pt,
+  align: horizon,
   fill: (_, y) =>
     //if y == 0 { rgb("#F69337") }
     if y == 0 { system.get().visual.colors.strong }
-    else if calc.odd(y) { rgb("E0F4FC") }
-    else { rgb("E0F4FC").transparentize(65%) },
+    else if calc.odd(y) { rgb("E2F4FC") }
+    else { rgb("E2F4FC").transparentize(100%) },
 )
 
 #let subheading-color = context {

@@ -28,8 +28,8 @@
 #add-skill("Knowledge", "Academics", "Intellect")
 #add-skill("Knowledge", "Alien Cultures", "Intellect")
 #add-skill("Knowledge", "Alien Technology", "Intellect")
-#add-skill("COMBAT", "Ranged", "Brawn")
-#add-skill("GENERAL", "Invocation", "Willpower")
+#add-skill("Combat", "Ranged", "Brawn")
+#add-skill("General", "Invocation", "Willpower")
 
 // Skill to remove
 // skill: name of skill
@@ -222,3 +222,13 @@
 + #lorem(10)
 + #lorem(10)
 + #lorem(10)
+
+#table-heading("This is a table", 
+  table(
+    columns: 1fr,
+    [TALENTS],
+    subheading([ARTISTIC APPRAISAL]),
+    [#dice("dd"): Do stuff with this talent, spend #symbol[aa] for other stuff like #dice("bb").],
+    [#dice("dd"): Do stuff with this talent, spend #symbol[aa] for other stuff like #dice("bb").],
+  )
+)
