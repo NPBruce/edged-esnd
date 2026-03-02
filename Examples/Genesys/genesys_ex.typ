@@ -77,7 +77,7 @@
 #add-weapon("1", name: "Baseball Bat", skill: "Melee", range_in: "Engaged", damage: "+2", crit: 4, abilities: ("Inaccurate 1",), extra-dice: "s")
 
 // Theme styled text box
-#side-bar(heading("Klevin")+"Attractive artist from Collingwood with a talent for larceny!")
+#side-bar(heading: "Klevin", "Attractive artist from Collingwood with a talent for larceny!")
 
 // Draw attribute block of specified PC
 #attributes("1")
