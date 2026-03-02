@@ -748,6 +748,46 @@
   characteristics-block(_characteristics, soak: soak, wounds: wounds, melee-defense: melee-defense, ranged-defense: ranged-defense, strain: strain)
 }
 
+#let vehicle-stat-block(
+  sil: "",
+  speed: "",
+  handling: "",
+  armor: "",
+  defense: "",
+  ht: "",
+  ss: "",
+  title: "") = context {
+  set par(spacing: 4pt)
+  if(title != "") {
+    bebas-smallcaps(14pt, text(rgb("#2E6DA4"), font: "Bebas Neue", title))
+  }
+  let attr_font = system.get().visual.attribute-font
+  text(font: attr_font,
+    block({
+      image("img/Genesys/Foundry/Stat_Block_Vehicle.png")
+      place(center + horizon, dx: -41%, dy: -27%, text(size: 20pt, strong(str(sil))))
+      place(center + horizon, dx: -41%, dy: 7%, text(white, size: 8pt, "Silhouette"))
+
+      place(center + horizon, dx: -24.5%, dy: -27%, text(size: 20pt, strong(str(speed))))
+      place(center + horizon, dx: -24.5%, dy: 7%, text(white, size: 8pt, "Max Speed"))
+
+      place(center + horizon, dx: -8.5%, dy: -27%, text(size: 20pt, strong(str(handling))))
+      place(center + horizon, dx: -8.5%, dy: 7%, text(white, size: 8pt, "Handling"))
+
+      place(center + horizon, dx: 12%, dy: -18%, text(size: 17pt, strong(str(handling))))
+      place(center + horizon, dx: 12%, dy: -39.5%, text(white, style: "italic", size: 8pt, "Defense"))
+
+      place(center + horizon, dx: 36.5%, dy: -18%, text(size: 17pt, strong(str(armor))))
+      place(center + horizon, dx: 36.5%, dy: -39.5%, text(white, style: "italic", size: 8pt, "Armor"))
+
+      place(center + horizon, dx: 12%, dy: 34%, text(size: 17pt, strong(str(ht))))
+      place(center + horizon, dx: 12%, dy: 13%, text(white, style: "italic", size: 8pt, "SS Threshold"))
+
+      place(center + horizon, dx: 36.5%, dy: 34%, text(size: 17pt, strong(str(ss))))
+      place(center + horizon, dx: 36.5%, dy: 13%, text(white, style: "italic", size: 8pt, "SS Threshold"))
+    }))
+}
+
 #let table-heading(heading, table) = {
   set par(spacing: 4pt)
   text(rgb("#2E6DA4"), size: 15pt, font: "Bebas Neue", strong(heading))

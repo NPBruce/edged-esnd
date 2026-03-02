@@ -276,4 +276,13 @@ Thhis is a test with #dice("ygbswpr") dice and #symbol("adfhjklstcgpzYZ") symbol
   strain: 10,
 )
 
-
+#vehicle-stat-block(
+  title: "Vehicle Stat Block",
+  sil: 4,
+  speed: 3,
+  handling: "-2",
+  defense: 1,
+  armor: 2,
+  ht: 8,
+  ss: 12,
+)
