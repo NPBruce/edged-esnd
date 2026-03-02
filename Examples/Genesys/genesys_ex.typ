@@ -197,15 +197,10 @@
 
 #lorem(50)])
 
-#read-aloud([=== test dsfj
+#read-aloud(heading: lorem(3), lorem(50))
 
-#lorem(50)])
-
+#read-aloud(lorem(50))
 
 #disclaimer(heading: lorem(3), lorem(50))
 
 #disclaimer(lorem(50))
-
-#disclaimer(heading: "Text MBe ised Cas", lorem(50))
-
-#smallcaps("Dfd dsfdf dD")

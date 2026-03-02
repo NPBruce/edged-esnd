@@ -767,11 +767,15 @@ block(
       text(content))
 }
 
-#let read-aloud(content) = context {
+#let read-aloud(heading: "", content) = context {
 block(
   stroke: 2.5pt + tiling(size: (2pt, 2pt))[#place(line(stroke: rgb("#d2222A"), start: (0%, 0%), end: (100%, 100%)))],
   inset: 5pt,
   radius: (bottom-right: 15pt),
+  if(heading != "") {
+    text(size: 11pt, fill: rgb("#2E6DA4"), font: system.get().visual.attribute-font, heading)
+    parbreak()
+  } +
   text(fill: rgb("#d2222A"), content))
 }
 
@@ -821,7 +825,6 @@ block(
   let main_colour = rgb("#d2222A")
   block(
     inset: 6pt,
-    //stroke: 1.5pt + tiling(place(line(start: (0%, 0%), end: (100%, 33%)))),
     stroke: (
       left: 1.5pt + gradient.linear(
         (main_colour.transparentize(100%), 0%),
