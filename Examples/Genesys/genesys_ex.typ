@@ -169,21 +169,65 @@
 
 // skill-dice(int, int)
 // This function will return dice symbols for the skill check given attribute and skill rank numbers as paraters.
-= s-dice
-#lorem(50)
-== Dkjhdfd
+= #lorem(1)
+
 #lorem(50)
 
+== #lorem(2)
 
+#lorem(50)
 
-=== Dkjdsfsdffd sd 
+=== #lorem(3)
+
 #lorem(50)
-==== Dkjhdf sdf dfd
+
+==== #lorem(4)
+
 #lorem(50)
-===== Dkjddfs dsf hdfd
+
+===== #lorem(5)
+
 #lorem(50)
-====== Sdf Dkjddfs dsf hdfd
+
+====== #lorem(6)
+
 #lorem(50)
 
 #example([=== test dsfj
+
 #lorem(50)])
+
+#read-aloud([=== test dsfj
+
+#lorem(50)])
+
+
+#let half-fill(colour, angle: 0deg) = gradient.linear(
+      (colour, 0%),
+      (colour, 50%),
+      (white.transparentize(100%), 50%),
+      (white.transparentize(100%), 100%),
+      angle: angle)
+
+#block(
+  fill: white,
+  radius: 30pt,
+  stroke: red,
+  block(
+    stroke: (
+      top: red,
+      bottom: half-fill(red),
+      left: red,
+      right: half-fill(red, angle: 90deg)),
+    fill: half-fill(white),
+      block(
+        inset: 3pt,
+        fill: half-fill(white, angle: 90deg),
+        box(
+          width: 1fr,
+          inset: 5pt,
+          text(lorem(20))
+      )
+      )
+  )
+)

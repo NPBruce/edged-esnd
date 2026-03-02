@@ -758,19 +758,19 @@
 block(
   // block will provide stroke with radius around the table
   // we have to ensure the table doesn't fight it with its own stroke
-  fill: system.get().visual.colors.text-box,
+  fill: black.transparentize(85%),
   radius: 15pt,
   block(
     fill: gradient.linear(
-      (system.get().visual.colors.text-box, 0%),
-      (system.get().visual.colors.text-box, 50%),
+      (black.transparentize(85%), 0%),
+      (black.transparentize(85%), 50%),
       (white.transparentize(100%), 50%),
       (white.transparentize(100%), 100%),),
       block(
         inset: 3pt,
         fill: gradient.linear(
-        (system.get().visual.colors.text-box, 0%),
-        (system.get().visual.colors.text-box, 50%),
+        (black.transparentize(85%), 0%),
+        (black.transparentize(85%), 50%),
         (white.transparentize(100%), 50%),
         (white.transparentize(100%), 100%),
         angle: 90deg),
@@ -778,16 +778,45 @@ block(
           width: 1fr,
           //fill: system.get().visual.colors.text-box,
           inset: 5pt,
-          stroke: (
-            top: 0.5pt + gradient.linear(white, white.transparentize(100%)),
-            left: 0.5pt + gradient.linear(white, white.transparentize(100%), angle: 90deg),
-          ),
-          text(white,content)
+          text(content)
         )
     )
   )
 )
 }
+
+#let read-aloud(content) = context {
+block(
+  // block will provide stroke with radius around the table
+  // we have to ensure the table doesn't fight it with its own stroke
+  stroke: red,
+  fill: white,
+  radius: 15pt,
+  block(
+    fill: gradient.linear(
+      (white, 0%),
+      (white, 50%),
+      (white.transparentize(100%), 50%),
+      (white.transparentize(100%), 100%),),
+      block(
+        inset: 3pt,
+        fill: gradient.linear(
+        (white, 0%),
+        (white, 50%),
+        (white.transparentize(100%), 50%),
+        (white.transparentize(100%), 100%),
+        angle: 90deg),
+        box(
+          width: 1fr,
+          //fill: system.get().visual.colors.text-box,
+          inset: 5pt,
+          text(content)
+        )
+    )
+  )
+)
+}
+
 
 #let side-bar(content) = context {
 
