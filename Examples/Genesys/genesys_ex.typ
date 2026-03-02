@@ -18,7 +18,7 @@
 //  * "Star Wars"
 //  * "Genesys"
 //  * "Genesys-Green"
-#create-system(type: "Modern Day")
+#create-system(type: "Modern Day", dice: "Star Wars")
 
 // Skill to add
 // category: category for skill table
@@ -232,3 +232,5 @@
     [#dice("dd"): Do stuff with this talent, spend #symbol[aa] for other stuff like #dice("bb").],
   )
 )
+
+Thhis is a test with #dice("ygbswpr") dice

@@ -48,29 +48,24 @@
   let inner_scale = if system.get().dice == "Star Wars" {70%} else {100%}
   let outer_scale = if system.get().dice == "Star Wars" {85%} else {125%}
   box(
-    width: space_size,
-    height: 7pt,
+    if(color == white){
+      text(
+        fill: black,
+        scale(
+        x: outer_scale, y: outer_scale,
+        body
+        )
+      )
+    }
+    else {
+      text(
+      scale(
+      x: outer_scale, y: outer_scale,
+      body
+      ))
+    } +
     place(
-          bottom + center,
-          if(color == white){
-            text(
-              fill: black,
-              scale(
-              x: outer_scale, y: outer_scale,
-              body
-              )
-            )
-          }
-          else {
-            text(
-            scale(
-            x: outer_scale, y: outer_scale,
-            body
-          ))
-          }
-        )+
-      place(
-      bottom + center,
+      horizon + center,
       scale(
         x: inner_scale, y: inner_scale,
           text(fill:color, body)
