@@ -1,5 +1,11 @@
 #let system = state("edged", (:))
 
+#let bebas-smallcaps(size, body) = {
+  set text(size: size)
+  show regex("[[:upper:]]+"): set text(size: size * 1.2)
+  body
+}
+
 // String to convert to special symbols:
 //    Advantage: a
 //    Despair: d
@@ -843,8 +849,7 @@ block(
       ),
     ),
     if(heading != "") {
-      smallcaps(align(center, text(weight: "bold", size: 16pt, fill: main_colour, font: system.get().visual.attribute-font, heading)))
-      smallcaps(align(center, text(weight: "bold", size: 16pt, fill: main_colour, heading)))
+      bebas-smallcaps(16pt, align(center, text(weight: "bold", fill: main_colour, font: system.get().visual.attribute-font, heading)))
     } +
     text(fill: main_colour, content)
   )
@@ -860,7 +865,7 @@ block(
   )
   set columns(gutter: 15pt)
   set text(
-    size: 11pt,
+    size: 10pt,
     font: system.get().visual.text-font,
   )
   let colors = system.get().visual.colors
@@ -887,17 +892,19 @@ block(
     align(center, upper(text(weight: "bold", h_colour, font: h_font, size: 45pt, it.body)))
   }
   show heading.where(level: 2): it => {
-    underline(extent: -14pt, stroke: 1.2pt + rgb("#D1D2D4"), offset: 2pt, smallcaps(text(weight: "bold", h_colour, font: h_font, size: 30pt, it.body + "      ")))
+    underline(extent: -14pt, stroke: 1.2pt + rgb("#D1D2D4"), offset: 2pt, bebas-smallcaps(30pt, text(weight: "bold", h_colour, font: h_font, it.body + "      ")))
   }
-  show heading.where(level: 3): smallcaps
-  show heading.where(level: 3): set text(h_colour, font: h_font, size: 16pt)
-  show heading.where(level: 4): smallcaps
-  show heading.where(level: 4): set text(rgb("#2E6DA4"), font: h_font, size: 14pt)
+  show heading.where(level: 3): it => {
+    bebas-smallcaps(16pt, text(h_colour, font: h_font, it.body))
+  }
+  show heading.where(level: 4): it => {
+    bebas-smallcaps(14pt, text(rgb("#2E6DA4"), font: h_font, it.body))
+  }
   show heading.where(level: 5): it => {
-    text(rgb("#F36B21"), font: h_font, size: 13pt, underline(stroke: 0.3pt, offset: 2pt, smallcaps(lower(it.body))))
+    text(rgb("#F36B21"), font: h_font, underline(stroke: 0.3pt, offset: 2pt, bebas-smallcaps(13pt, it.body)))
   }
   show heading.where(level: 6): it => {
-    text(rgb("#F9A64A"), font: h_font, size: 10pt, smallcaps(lower(it.body)))
+    text(rgb("#F9A64A"), font: h_font, size: 10pt, it.body)
   }
   body
 }

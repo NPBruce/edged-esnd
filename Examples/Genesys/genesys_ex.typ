@@ -206,6 +206,6 @@
 
 #disclaimer(lorem(50))
 
-#disclaimer(heading: "Text Mised Cas", lorem(50))
+#disclaimer(heading: "Text MBe ised Cas", lorem(50))
 
 #smallcaps("Dfd dsfdf dD")
