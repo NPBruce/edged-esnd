@@ -205,3 +205,7 @@
 #disclaimer(heading: lorem(3), lorem(50))
 
 #disclaimer(lorem(50))
+
+#disclaimer(heading: "Text Mised Cas", lorem(50))
+
+#smallcaps("Dfd dsfdf dD")

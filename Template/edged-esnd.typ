@@ -763,10 +763,10 @@ block(
 
 #let read-aloud(content) = context {
 block(
-  stroke: 2.5pt + tiling(size: (2pt, 2pt))[#place(line(stroke: red, start: (0%, 0%), end: (100%, 100%)))],
+  stroke: 2.5pt + tiling(size: (2pt, 2pt))[#place(line(stroke: rgb("#d2222A"), start: (0%, 0%), end: (100%, 100%)))],
   inset: 5pt,
   radius: (bottom-right: 15pt),
-  text(content))
+  text(fill: rgb("#d2222A"), content))
 }
 
 
@@ -843,7 +843,8 @@ block(
       ),
     ),
     if(heading != "") {
-      smallcaps(align(center, text(size: 16pt, fill: main_colour, font: system.get().visual.attribute-font, heading)))
+      smallcaps(align(center, text(weight: "bold", size: 16pt, fill: main_colour, font: system.get().visual.attribute-font, heading)))
+      smallcaps(align(center, text(weight: "bold", size: 16pt, fill: main_colour, heading)))
     } +
     text(fill: main_colour, content)
   )
@@ -883,10 +884,10 @@ block(
   let h_font = system.get().visual.attribute-font
   let h_colour = system.get().visual.colors.heading
   show heading.where(level: 1): it => {
-    align(center, upper(text(h_colour, font: h_font, size: 45pt, it.body)))
+    align(center, upper(text(weight: "bold", h_colour, font: h_font, size: 45pt, it.body)))
   }
   show heading.where(level: 2): it => {
-    underline(extent: -14pt, stroke: 1.2pt + rgb("#D1D2D4"), offset: 2pt, smallcaps(text(h_colour, font: h_font, size: 30pt, it.body + "      ")))
+    underline(extent: -14pt, stroke: 1.2pt + rgb("#D1D2D4"), offset: 2pt, smallcaps(text(weight: "bold", h_colour, font: h_font, size: 30pt, it.body + "      ")))
   }
   show heading.where(level: 3): smallcaps
   show heading.where(level: 3): set text(h_colour, font: h_font, size: 16pt)
