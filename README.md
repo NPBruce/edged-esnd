@@ -37,6 +37,7 @@ There are many ways to use this template. Instructions are provided for typst.ap
 * Validate install process
 * Dice outline white when text white
 * Add examples
+* Accept ints instead of strings
 * fonts
 * sw vehicle
 * Use method

@@ -234,3 +234,36 @@
 )
 
 Thhis is a test with #dice("ygbswpr") dice and #symbol("adfhjklstcgpzYZ") symbols.
+
+#stat-block(pc-id: "1")
+
+#stat-block(characteristics: (Brawn: "2", Agility: "2", Intellect: "3", Cunning: "4", Willpower: "5", Presence: "1"))
+
+
+#stat-block(
+  characteristics: (Brawn: "2", Agility: "2", Intellect: "3", Cunning: "4", Willpower: "5", Presence: "1"),
+  title: "Character Title")
+
+#stat-block(
+  characteristics: (Brawn: "2", Agility: "2", Intellect: "3", Cunning: "4", Willpower: "5", Presence: "1"),
+  social-power: "5",
+  combat-power: "6",
+  general-power: "7",
+)
+
+#stat-block(
+  characteristics: (Brawn: "2", Agility: "2", Intellect: "3", Cunning: "4", Willpower: "5", Presence: "1"),
+  title: "Character Title",
+  social-power: "5",
+  combat-power: "6",
+  general-power: "7",
+)
+
+#stat-block(
+  characteristics: (Brawn: "2", Agility: "2", Intellect: "3", Cunning: "4", Willpower: "5", Presence: "1"),
+  soak: "4",
+  ranged-defense: "1",
+  melee-defense: "0",
+)
+
+
