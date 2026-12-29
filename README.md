@@ -7,12 +7,6 @@ This template can be used to create character sheets, adventure books and other 
 * Star Wars: Force and Destiny
 * Genesys
 
-## Features
-* 
-
-## Examples
-![Genesys PC Example](/Examples/Genesys/PC.png)
-
 ## How to use
 
 There are many ways to use this template. Instructions are provided for typst.app site and Visual Studio Code. Once running it is recommended to have a look at an example to start with.
