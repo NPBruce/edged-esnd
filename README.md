@@ -39,4 +39,3 @@ There are many ways to use this template. Instructions are provided for typst.ap
 * Terrinoth
 * TI
 * Keyforge
-* L5R
